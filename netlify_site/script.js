@@ -2231,26 +2231,56 @@ function applyRoleUi() {
 }
 
 async function bootstrapAuth() {
-  if (!window.pywebview || !window.pywebview.api) return;
+  if (!window.pywebview || !window.pywebview.api) return false;
   document.body.classList.add("app-locked");
+  const isWeb = Boolean(window.__PLP_WEB_SERVER__);
   const loginScreen = document.getElementById("login-screen");
-  if (loginScreen) loginScreen.classList.add("active");
+  if (loginScreen) loginScreen.classList.remove("active");
   const status = document.getElementById("login-status");
+  const splashSubtitle = document.querySelector("#splash-screen .splash-subtitle");
   try {
-    const boot = await window.pywebview.api.get_onboarding_status();
-    const opts = await window.pywebview.api.get_login_options();
-    if (window.__PLP_WEB_SERVER__ && (!opts || opts.ok === false) && (!boot || boot.ok === false)) {
-      if (status) {
-        status.textContent = "Backend server unreachable (404). Deploy the Python backend on Render and set its URL in netlify.toml / _redirects.";
+    let boot = null;
+    let opts = null;
+    const maxAttempts = isWeb ? 6 : 1;
+    for (let attempt = 0; attempt < maxAttempts; attempt += 1) {
+      try {
+        boot = await window.pywebview.api.get_onboarding_status();
+        opts = await window.pywebview.api.get_login_options();
+        if (boot && boot.ok !== false && opts && opts.ok !== false) {
+          break;
+        }
+      } catch (err) {
+        boot = { ok: false, message: String(err || "") };
+        opts = { ok: false, message: String(err || "") };
       }
-      return;
+      if (attempt < maxAttempts - 1) {
+        if (splashSubtitle) {
+          splashSubtitle.textContent = attempt === 0
+            ? "Connecting to server..."
+            : `Waking backend server (${attempt + 1}/${maxAttempts})...`;
+        }
+        await new Promise((r) => setTimeout(r, 1500));
+      }
     }
+
+    if (isWeb && (!opts || opts.ok === false) && (!boot || boot.ok === false)) {
+      if (loginScreen) loginScreen.classList.remove("active");
+      if (splashSubtitle) {
+        splashSubtitle.textContent = "Backend server unreachable right now. Wait a few seconds and refresh the page.";
+      }
+      if (status) {
+        status.textContent = "Backend server unreachable.";
+      }
+      return false;
+    }
+
     applyLoginOptions(opts || {});
-    if (boot && boot.needs_onboarding) {
+    const authRequired = Boolean(opts && opts.auth_enabled === true);
+    if (boot && boot.needs_onboarding && (!isWeb || authRequired)) {
       await showSetupWizard();
-      return;
+      return true;
     }
-    if (opts && opts.auth_enabled === false) {
+    if (!authRequired) {
       currentUser = { id: 0, username: "local", role: "admin", must_change_password: false };
       if (loginScreen) loginScreen.classList.remove("active");
       document.body.classList.remove("app-locked");
@@ -2261,14 +2291,21 @@ async function bootstrapAuth() {
       showTab("patient", "Enter Patient Details");
       if (status) status.textContent = "Password disabled. Opened directly.";
       triggerAutoUpdateWorkflow();
-      return;
+      return true;
     }
+    if (loginScreen) loginScreen.classList.add("active");
     await syncDeviceOnStartWithRetry();
     if (status) {
       status.textContent = "Enter your credentials to login.";
     }
+    return true;
   } catch (e) {
+    if (!isWeb && loginScreen) loginScreen.classList.add("active");
+    if (isWeb && splashSubtitle) {
+      splashSubtitle.textContent = "Connection error. Please refresh the page.";
+    }
     if (status) status.textContent = "Bootstrap failed.";
+    return !isWeb;
   }
 }
 
@@ -4739,11 +4776,12 @@ async function saveUserAuthMode() {
   const mode = document.getElementById("user-auth-required")?.value || "true";
   const enabled = mode !== "false";
   const res = await window.pywebview.api.save_settings({ auth_enabled: enabled });
+  const targetLabel = window.__PLP_WEB_SERVER__ ? "Reload the page" : "Restart app";
   setUsersStatus(
     res && res.ok
       ? (enabled
-          ? "Password login enabled."
-          : "Password login disabled. Restart app to open directly without login.")
+          ? `Password login enabled. ${targetLabel} to require credentials.`
+          : `Password login disabled. ${targetLabel} to open directly without login.`)
       : ((res && res.message) || "Unable to save auth mode.")
   );
 }
@@ -5649,7 +5687,7 @@ function initDom() {
   const splash = document.getElementById("splash-screen");
   if (splash) splash.style.display = "flex";
   const login = document.getElementById("login-screen");
-  if (login) login.classList.add("active");
+  if (login) login.classList.remove("active");
   const remembered = getStoredLoginUser();
   const loginUser = document.getElementById("login-username");
   const loginRemember = document.getElementById("login-remember");
@@ -5789,9 +5827,9 @@ async function initApi() {
     document.body.classList.add("web-mode");
   }
   await loadThemeAtStartup();
-  await bootstrapAuth();
+  const booted = await bootstrapAuth();
   const splash = document.getElementById("splash-screen");
-  if (splash) {
+  if (splash && booted !== false) {
     splash.style.display = "none";
   }
 }

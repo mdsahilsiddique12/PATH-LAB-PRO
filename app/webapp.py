@@ -1285,9 +1285,23 @@ class Api:
         file_path.write_text(json.dumps(payload, indent=2), encoding="utf-8")
         return {"key": key_value, "path": str(file_path)}
 
+    def _effective_auth_enabled(self, settings=None):
+        cfg = settings if isinstance(settings, dict) else load_settings()
+        auth_enabled = bool(cfg.get("auth_enabled", True))
+        if self.web_mode and not bool(cfg.get("auth_enabled_user_set", False)):
+            return False
+        return auth_enabled
+
+    def _effective_role(self, settings=None):
+        user = self._session.get("user") or {}
+        role = str(user.get("role") or "").strip().lower()
+        if role:
+            return role
+        return "admin" if not self._effective_auth_enabled(settings) else "viewer"
+
     def _auth_required(self, min_role="viewer"):
         settings = load_settings()
-        if not settings.get("auth_enabled", True):
+        if not self._effective_auth_enabled(settings):
             return {"ok": True}
         lic = self._effective_license_status()
         user = self._session.get("user")
@@ -3031,9 +3045,10 @@ class Api:
         init_db()
         settings = load_settings()
         count = users_count()
+        auth_enabled = self._effective_auth_enabled(settings)
         skip_ob = (
             os.environ.get("PLP_SKIP_ONBOARDING", "").strip().lower() in {"1", "true", "yes"}
-            or (self.web_mode and not bool(settings.get("auth_enabled", True)))
+            or (self.web_mode and not auth_enabled)
         )
         needs_onboarding = False if skip_ob else bool(count == 0)
         return {
@@ -3051,9 +3066,10 @@ class Api:
         lic = self._effective_license_status()
         theme_db = get_app_setting("theme")
         theme = str(theme_db or settings.get("theme") or "pastel_classic").strip() or "pastel_classic"
+        auth_enabled = self._effective_auth_enabled(settings)
         skip_ob = (
             os.environ.get("PLP_SKIP_ONBOARDING", "").strip().lower() in {"1", "true", "yes"}
-            or (self.web_mode and not bool(settings.get("auth_enabled", True)))
+            or (self.web_mode and not auth_enabled)
         )
         needs_onboarding = False if skip_ob else bool(count == 0)
         recovery_configured = bool((settings.get("admin_recovery_hash") or "").strip())
@@ -3065,7 +3081,7 @@ class Api:
             "recovery_configured": recovery_configured,
             "users_count": count,
             "license": lic,
-            "auth_enabled": bool(settings.get("auth_enabled", True)),
+            "auth_enabled": auth_enabled,
             "theme": theme,
         }
 
@@ -4111,7 +4127,7 @@ class Api:
             return auth
         payload = payload or {}
         current = load_settings()
-        role = (self._session.get("user") or {}).get("role", "viewer")
+        role = self._effective_role(current)
         if role == "admin":
             allowed = {
                 "clinic_name",
@@ -4164,6 +4180,7 @@ class Api:
                 "lab_prefix": (filtered.get("lab_prefix") or current.get("lab_prefix", "UPL")),
                 "theme": (filtered.get("theme") or current.get("theme", "pastel_classic")),
                 "auth_enabled": bool(filtered.get("auth_enabled", current.get("auth_enabled", True))),
+                "auth_enabled_user_set": bool(current.get("auth_enabled_user_set", False)) or ("auth_enabled" in filtered),
                 "backup_enabled": bool(filtered.get("backup_enabled", current.get("backup_enabled", True))),
                 "drive_auto_upload_enabled": bool(filtered.get("drive_auto_upload_enabled", current.get("drive_auto_upload_enabled", True))),
                 "backup_retention_days": int(
@@ -4230,7 +4247,7 @@ class Api:
             return auth
         if not self._has_feature("advanced_analytics"):
             return {"ok": False, "code": "PLAN_LIMIT", "message": "Advanced analytics is not available in current plan."}
-        role = ((self._session.get("user") or {}).get("role") or "viewer").lower()
+        role = self._effective_role()
         username = (self._session.get("user") or {}).get("username") or ""
         rk = str(range_key or "30d").lower()
         if rk == "90d":

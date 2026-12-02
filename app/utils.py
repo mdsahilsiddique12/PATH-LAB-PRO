@@ -37,6 +37,7 @@ DEFAULT_SETTINGS = {
     "lab_prefix": "UPL",
     "theme": "aurora_luxe",
     "auth_enabled": True,
+    "auth_enabled_user_set": False,
     "backup_enabled": True,
     "drive_auto_upload_enabled": True,
     "backup_retention_days": 30,
@@ -71,6 +72,25 @@ DEFAULT_SETTINGS = {
 }
 
 
+def _resolve_default_auth_enabled():
+    env_auth = str(os.environ.get("PLP_AUTH_ENABLED") or "").strip().lower()
+    if env_auth in {"false", "0", "no"}:
+        return False
+    if env_auth in {"true", "1", "yes"}:
+        return True
+    env_web = str(os.environ.get("PLP_WEB_MODE") or "").strip().lower()
+    if env_web in {"1", "true", "yes"}:
+        return False
+    return True
+
+
+def _default_settings_for_runtime():
+    data = dict(DEFAULT_SETTINGS)
+    data["auth_enabled"] = _resolve_default_auth_enabled()
+    data["auth_enabled_user_set"] = False
+    return data
+
+
 def ensure_dirs(base_only=False):
     APP_DIR.mkdir(parents=True, exist_ok=True)
     STATE_DIR.mkdir(parents=True, exist_ok=True)
@@ -80,7 +100,7 @@ def ensure_dirs(base_only=False):
     if not RECENT_PATIENTS.exists():
         RECENT_PATIENTS.write_text("[]", encoding="utf-8")
     if not SETTINGS_FILE.exists():
-        SETTINGS_FILE.write_text(json.dumps(DEFAULT_SETTINGS, indent=2), encoding="utf-8")
+        SETTINGS_FILE.write_text(json.dumps(_default_settings_for_runtime(), indent=2), encoding="utf-8")
     if base_only:
         return
     get_pdf_dir().mkdir(parents=True, exist_ok=True)
@@ -143,22 +163,20 @@ def load_settings():
             except Exception:
                 loaded = {}
     merged = dict(DEFAULT_SETTINGS)
+    db_changed = False
     if isinstance(loaded, dict):
         merged.update(loaded)
-    if (not isinstance(loaded, dict)) or ("auth_enabled" not in loaded):
-        env_auth = str(os.environ.get("PLP_AUTH_ENABLED") or "").strip().lower()
-        if env_auth in {"false", "0", "no"}:
-            merged["auth_enabled"] = False
-            db_changed = True
-        elif env_auth in {"true", "1", "yes"}:
-            merged["auth_enabled"] = True
-            db_changed = True
+    if not bool(merged.get("auth_enabled_user_set", False)):
+        desired_auth = _resolve_default_auth_enabled()
+        if (not isinstance(loaded, dict)) or ("auth_enabled" not in loaded) or (desired_auth is False):
+            if bool(merged.get("auth_enabled", True)) != desired_auth:
+                merged["auth_enabled"] = desired_auth
+                db_changed = True
     # One-time normalization: move old app-data DB path to new default.
     legacy_db = APP_DIR / "data" / "combined_reports.sqlite3"
     older_db = OLD_APP_DIR / "data" / "combined_reports.sqlite3"
     desktop_db = Path.home() / "Desktop" / "combined_reports.sqlite3"
     current_db = Path(str(merged.get("db_path") or ""))
-    db_changed = False
     if str(current_db).lower() in {
         str(legacy_db).lower(),
         str(older_db).lower(),
