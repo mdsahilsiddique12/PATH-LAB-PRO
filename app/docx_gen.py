@@ -3,7 +3,6 @@ import time
 from pathlib import Path
 
 from docx import Document
-from docxcompose.composer import Composer
 from docx.oxml.ns import qn
 
 _TEMPLATE_CACHE = {}
@@ -235,6 +234,8 @@ def merge_docx(docx_paths, output_path):
             if paragraph.text.strip():
                 return False
         return False
+
+    from docxcompose.composer import Composer
 
     master = Document(str(docx_paths[0]))
     composer = Composer(master)
