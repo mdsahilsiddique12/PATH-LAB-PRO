@@ -2239,6 +2239,12 @@ async function bootstrapAuth() {
   try {
     const boot = await window.pywebview.api.get_onboarding_status();
     const opts = await window.pywebview.api.get_login_options();
+    if (window.__PLP_WEB_SERVER__ && (!opts || opts.ok === false) && (!boot || boot.ok === false)) {
+      if (status) {
+        status.textContent = "Backend server unreachable (404). Deploy the Python backend on Render and set its URL in netlify.toml / _redirects.";
+      }
+      return;
+    }
     applyLoginOptions(opts || {});
     if (boot && boot.needs_onboarding) {
       await showSetupWizard();

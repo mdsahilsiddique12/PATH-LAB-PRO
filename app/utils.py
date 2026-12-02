@@ -1,4 +1,5 @@
 import json
+import os
 import re
 import shutil
 import threading
@@ -144,6 +145,14 @@ def load_settings():
     merged = dict(DEFAULT_SETTINGS)
     if isinstance(loaded, dict):
         merged.update(loaded)
+    if (not isinstance(loaded, dict)) or ("auth_enabled" not in loaded):
+        env_auth = str(os.environ.get("PLP_AUTH_ENABLED") or "").strip().lower()
+        if env_auth in {"false", "0", "no"}:
+            merged["auth_enabled"] = False
+            db_changed = True
+        elif env_auth in {"true", "1", "yes"}:
+            merged["auth_enabled"] = True
+            db_changed = True
     # One-time normalization: move old app-data DB path to new default.
     legacy_db = APP_DIR / "data" / "combined_reports.sqlite3"
     older_db = OLD_APP_DIR / "data" / "combined_reports.sqlite3"

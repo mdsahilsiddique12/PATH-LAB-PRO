@@ -3031,9 +3031,14 @@ class Api:
         init_db()
         settings = load_settings()
         count = users_count()
+        skip_ob = (
+            os.environ.get("PLP_SKIP_ONBOARDING", "").strip().lower() in {"1", "true", "yes"}
+            or (self.web_mode and not bool(settings.get("auth_enabled", True)))
+        )
+        needs_onboarding = False if skip_ob else bool(count == 0)
         return {
             "ok": True,
-            "needs_onboarding": bool(count == 0),
+            "needs_onboarding": needs_onboarding,
             "onboarding_completed": bool(settings.get("onboarding_completed", False)),
             "onboarding_version": int(settings.get("onboarding_version", 1) or 1),
             "users_count": count,
@@ -3046,7 +3051,11 @@ class Api:
         lic = self._effective_license_status()
         theme_db = get_app_setting("theme")
         theme = str(theme_db or settings.get("theme") or "pastel_classic").strip() or "pastel_classic"
-        needs_onboarding = bool(count == 0)
+        skip_ob = (
+            os.environ.get("PLP_SKIP_ONBOARDING", "").strip().lower() in {"1", "true", "yes"}
+            or (self.web_mode and not bool(settings.get("auth_enabled", True)))
+        )
+        needs_onboarding = False if skip_ob else bool(count == 0)
         recovery_configured = bool((settings.get("admin_recovery_hash") or "").strip())
         return {
             "ok": True,

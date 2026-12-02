@@ -7,6 +7,10 @@ services:
     envVars:
       - key: PLP_WEB_MODE
         value: "1"
+      - key: PLP_AUTH_ENABLED
+        value: "false"
+      - key: PLP_SKIP_ONBOARDING
+        value: "true"
       - key: PORT
         value: "8080"
       - key: GOOGLE_DRIVE_CREDENTIALS_JSON
