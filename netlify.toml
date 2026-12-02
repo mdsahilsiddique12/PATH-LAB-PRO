@@ -4,13 +4,13 @@
 # IMPORTANT: Replace https://YOUR-RENDER-BACKEND.onrender.com with your actual Render/Docker Python backend URL!
 [[redirects]]
   from = "/api/*"
-  to = "https://YOUR-RENDER-BACKEND.onrender.com/api/:splat"
+  to = "https://path-lab-pro.onrender.com/api/:splat"
   status = 200
   force = true
 
 [[redirects]]
   from = "/healthz"
-  to = "https://YOUR-RENDER-BACKEND.onrender.com/healthz"
+  to = "https://path-lab-pro.onrender.com/healthz"
   status = 200
   force = true
 
