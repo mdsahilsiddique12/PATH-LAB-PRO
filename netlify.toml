@@ -1,0 +1,20 @@
+[build]
+  publish = "netlify_site"
+
+# IMPORTANT: Replace https://YOUR-RENDER-BACKEND.onrender.com with your actual Render/Docker Python backend URL!
+[[redirects]]
+  from = "/api/*"
+  to = "https://YOUR-RENDER-BACKEND.onrender.com/api/:splat"
+  status = 200
+  force = true
+
+[[redirects]]
+  from = "/healthz"
+  to = "https://YOUR-RENDER-BACKEND.onrender.com/healthz"
+  status = 200
+  force = true
+
+[[redirects]]
+  from = "/*"
+  to = "/index.html"
+  status = 200

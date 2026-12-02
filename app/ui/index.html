@@ -1,0 +1,2083 @@
+<!doctype html>
+<html lang="en">
+
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Path Lab Pro</title>
+  <link rel="icon" type="image/png" href="assets/logo-mark.png" />
+  <link rel="stylesheet" href="style.css" />
+</head>
+
+<body class="app-locked">
+  <div id="splash-screen" class="splash-screen">
+    <div class="splash-card">
+      <img class="splash-logo" src="assets/logo-full.png" alt="Path Lab Pro" />
+      <div class="splash-title">Path Lab Pro</div>
+      <div class="splash-subtitle">Starting...</div>
+      <div class="splash-spinner"></div>
+    </div>
+  </div>
+  <div id="setup-wizard" class="wizard-screen" style="display:none;">
+    <div class="wizard-card wizard-labpro">
+      <div class="wizard-topbar">
+        <div class="wizard-pill">Path Lab Pro Setup Wizard</div>
+        <div class="wizard-slide-counter" id="wizard-slide-counter">1 / 6</div>
+      </div>
+      <h2 id="wizard-title">Welcome to Path Lab Pro</h2>
+
+      <div id="wizard-step-1" class="wizard-step wizard-hero-step">
+        <div class="wizard-hero-box">
+          <div class="wizard-hero-copy">
+            <div class="wizard-hero-kicker">Welcome to</div>
+            <div class="wizard-hero-title">Path Lab Pro</div>
+            <p>Streamline your diagnostic reports with ease.</p>
+          </div>
+          <div class="wizard-hero-art">
+            <svg class="wizard-scene" viewBox="0 0 360 300" aria-hidden="true">
+              <defs>
+                <linearGradient id="wiz1bg" x1="0" x2="1" y1="0" y2="1">
+                  <stop offset="0%" stop-color="#dff7ff" />
+                  <stop offset="100%" stop-color="#2bb6ef" />
+                </linearGradient>
+                <linearGradient id="wiz1phone" x1="0" x2="1">
+                  <stop offset="0%" stop-color="#1a7bd1" />
+                  <stop offset="100%" stop-color="#29d8ef" />
+                </linearGradient>
+                <linearGradient id="wiz1coat" x1="0" x2="1">
+                  <stop offset="0%" stop-color="#eef7ff" />
+                  <stop offset="100%" stop-color="#cfe6ff" />
+                </linearGradient>
+              </defs>
+              <rect width="360" height="300" rx="36" fill="url(#wiz1bg)" />
+              <ellipse cx="176" cy="232" rx="146" ry="90" fill="#3ab5ef" opacity="0.55" />
+              <rect x="88" y="66" width="150" height="164" rx="20" fill="#1879d0" />
+              <rect x="96" y="74" width="134" height="148" rx="18" fill="url(#wiz1phone)" />
+              <rect x="147" y="72" width="30" height="6" rx="3" fill="#0c4f8c" />
+              <rect x="56" y="116" width="84" height="110" rx="9" fill="#f5fbff" />
+              <rect x="68" y="130" width="48" height="6" rx="3" fill="#3f9cf4" />
+              <rect x="68" y="144" width="58" height="6" rx="3" fill="#d7e5f2" />
+              <rect x="68" y="156" width="52" height="6" rx="3" fill="#d7e5f2" />
+              <circle cx="82" cy="182" r="9" fill="#66c8ff" />
+              <circle cx="106" cy="182" r="9" fill="#ffb347" />
+              <circle cx="82" cy="204" r="9" fill="#78d6c7" />
+              <circle cx="106" cy="204" r="9" fill="#f26b8a" />
+              <ellipse cx="276" cy="220" rx="46" ry="18" fill="#1476ba" opacity="0.4" />
+              <circle cx="280" cy="120" r="24" fill="#ffcfb4" />
+              <path d="M256 147c12-18 34-18 46 0v62h-46z" fill="#4d66bf" />
+              <path d="M242 147c11-9 52-9 62 0l12 92h-30l-10-56-8 56h-28z" fill="url(#wiz1coat)" />
+              <rect x="244" y="176" width="56" height="30" rx="6" fill="#145faf" transform="rotate(10 272 191)" />
+              <rect x="250" y="181" width="44" height="20" rx="4" fill="#1a4d8a" transform="rotate(10 272 191)" />
+              <g fill="#eef9ff">
+                <rect x="52" y="236" width="18" height="48" rx="6" />
+                <rect x="76" y="236" width="18" height="48" rx="6" />
+                <rect x="100" y="236" width="18" height="48" rx="6" />
+                <rect x="124" y="236" width="18" height="48" rx="6" />
+              </g>
+              <g>
+                <rect x="55" y="254" width="12" height="25" rx="4" fill="#6bd26f" />
+                <rect x="79" y="248" width="12" height="31" rx="4" fill="#5ec4ff" />
+                <rect x="103" y="251" width="12" height="28" rx="4" fill="#ffa63d" />
+                <rect x="127" y="246" width="12" height="33" rx="4" fill="#56c68d" />
+              </g>
+              <circle cx="38" cy="212" r="5" fill="#f9ffff" />
+              <circle cx="324" cy="144" r="4" fill="#dff8ff" />
+              <circle cx="192" cy="78" r="3" fill="#99e4ff" />
+              <circle cx="214" cy="84" r="3" fill="#78d7ff" />
+              <circle cx="232" cy="92" r="4" fill="#4fc6ff" />
+            </svg>
+          </div>
+        </div>
+      </div>
+
+      <div id="wizard-step-2" class="wizard-step wizard-hero-step" style="display:none;">
+        <div class="wizard-hero-box">
+          <div class="wizard-hero-copy">
+            <div class="wizard-hero-kicker">Generate</div>
+            <div class="wizard-hero-title">Lab Reports</div>
+            <p>Quickly create accurate reports for your patients.</p>
+          </div>
+          <div class="wizard-hero-art">
+            <svg class="wizard-scene" viewBox="0 0 360 300" aria-hidden="true">
+              <defs>
+                <linearGradient id="wiz2bg" x1="0" x2="1" y1="0" y2="1">
+                  <stop offset="0%" stop-color="#e4f9ff" />
+                  <stop offset="100%" stop-color="#33c9ea" />
+                </linearGradient>
+                <linearGradient id="wiz2desk" x1="0" x2="1">
+                  <stop offset="0%" stop-color="#d8fcff" />
+                  <stop offset="100%" stop-color="#8befff" />
+                </linearGradient>
+              </defs>
+              <rect width="360" height="300" rx="36" fill="url(#wiz2bg)" />
+              <ellipse cx="184" cy="226" rx="162" ry="86" fill="#5acff1" opacity="0.45" />
+              <ellipse cx="188" cy="238" rx="138" ry="34" fill="url(#wiz2desk)" />
+              <rect x="56" y="136" width="104" height="120" rx="10" fill="#f6fcff" />
+              <rect x="78" y="156" width="28" height="28" rx="4" fill="#abdfff" />
+              <rect x="116" y="160" width="28" height="5" rx="2" fill="#9ec8e5" />
+              <rect x="116" y="172" width="26" height="5" rx="2" fill="#d3e7f4" />
+              <rect x="78" y="194" width="28" height="28" rx="4" fill="#c7ecff" />
+              <rect x="116" y="198" width="28" height="5" rx="2" fill="#9ec8e5" />
+              <rect x="116" y="210" width="26" height="5" rx="2" fill="#d3e7f4" />
+              <ellipse cx="224" cy="188" rx="28" ry="32" fill="#ffcfb4" />
+              <path d="M193 218c12-22 50-22 62 0v42h-62z" fill="#d8f3ff" />
+              <path d="M204 154c11-18 38-18 48 0 0 0-8 12-24 12s-24-12-24-12z" fill="#6d479f" />
+              <path d="M197 172c-8 6-12 15-12 27s4 22 12 28c-18-8-28-24-28-41s10-33 28-41c0 0 0 13 0 27z"
+                fill="#6d479f" />
+              <rect x="160" y="204" width="94" height="46" rx="7" fill="#0d57ac" transform="rotate(4 207 227)" />
+              <rect x="166" y="209" width="82" height="34" rx="5" fill="#13488c" transform="rotate(4 207 227)" />
+              <g fill="#eefaff">
+                <rect x="54" y="236" width="20" height="48" rx="6" />
+                <rect x="82" y="236" width="20" height="48" rx="6" />
+              </g>
+              <g fill="#3d6cff">
+                <rect x="56" y="250" width="16" height="30" rx="5" />
+                <rect x="84" y="245" width="16" height="35" rx="5" />
+              </g>
+              <path d="M306 155c18 0 26 10 26 32 0 26-10 34-10 34h-10v-20l-12 6v-10c-8-4-14-13-14-25 0-11 8-17 20-17z"
+                fill="#0c71bf" />
+              <rect x="294" y="118" width="12" height="44" rx="6" fill="#d8f3ff" transform="rotate(10 300 140)" />
+              <circle cx="86" cy="122" r="3" fill="#79d6ff" />
+              <circle cx="222" cy="110" r="4" fill="#f8ffff" />
+              <circle cx="272" cy="118" r="6" fill="#f7feff" />
+              <circle cx="304" cy="208" r="3" fill="#89dcff" />
+            </svg>
+          </div>
+        </div>
+      </div>
+
+      <div id="wizard-step-3" class="wizard-step wizard-hero-step" style="display:none;">
+        <div class="wizard-hero-box">
+          <div class="wizard-hero-copy">
+            <div class="wizard-hero-kicker">Cloud Backup</div>
+            <div class="wizard-hero-title">Drive Upload</div>
+            <p>Premium plan: manual push. Enterprise plan: automatic push after report generation.</p>
+          </div>
+          <div class="wizard-hero-art">
+            <svg class="wizard-scene" viewBox="0 0 360 300" aria-hidden="true">
+              <defs>
+                <linearGradient id="wiz3bg" x1="0" x2="1" y1="0" y2="1">
+                  <stop offset="0%" stop-color="#eaf9ff" />
+                  <stop offset="100%" stop-color="#2dc3e4" />
+                </linearGradient>
+              </defs>
+              <rect width="360" height="300" rx="36" fill="url(#wiz3bg)" />
+              <ellipse cx="182" cy="232" rx="150" ry="80" fill="#54cdea" opacity="0.42" />
+              <ellipse cx="182" cy="182" rx="96" ry="38" fill="#f6fcff" />
+              <ellipse cx="124" cy="186" rx="30" ry="22" fill="#f6fcff" />
+              <ellipse cx="236" cy="186" rx="34" ry="26" fill="#f6fcff" />
+              <polygon points="182,146 204,186 160,186" fill="#32a852" />
+              <polygon points="182,146 222,214 194,214 160,156" fill="#f4c542" />
+              <polygon points="160,156 194,214 150,214 130,180" fill="#2f7de0" />
+              <rect x="102" y="214" width="156" height="42" rx="10" fill="#2f8de0" />
+              <rect x="104" y="216" width="152" height="38" rx="10" fill="#f2c24b" />
+              <path d="M106 218h68v36h-60c-5 0-8-3-8-8z" fill="#efb244" />
+              <rect x="214" y="212" width="38" height="50" rx="7" fill="#1786d7" />
+              <rect x="226" y="226" width="14" height="24" rx="4" fill="#eff8ff" />
+              <circle cx="68" cy="130" r="14" fill="#f8feff" />
+              <circle cx="302" cy="116" r="10" fill="#f8feff" />
+              <circle cx="286" cy="102" r="4" fill="#87ddff" />
+            </svg>
+          </div>
+        </div>
+      </div>
+
+      <div id="wizard-step-4" class="wizard-step wizard-form-step" style="display:none;">
+        <div class="wizard-form-title">Clinic Profile</div>
+        <label>Clinic Name</label>
+        <input id="wiz-clinic-name" placeholder="Clinic Name" />
+        <label>Owner Name</label>
+        <input id="wiz-owner-name" placeholder="Owner Name" />
+        <label>Email (for license key communication)</label>
+        <input id="wiz-license-email" placeholder="Email address" />
+        <label>Lab Region / Place</label>
+        <input id="wiz-lab-region" placeholder="Lab Region / Place" />
+        <label>Clinic Address</label>
+        <input id="wiz-clinic-address" placeholder="Clinic Address" />
+        <label>Clinic Phone</label>
+        <input id="wiz-clinic-phone" placeholder="Clinic Phone" />
+      </div>
+
+      <div id="wizard-step-5" class="wizard-step wizard-form-step" style="display:none;">
+        <div class="wizard-form-title">Test Master Setup</div>
+        <div class="muted">Review default test limits and rates. You can edit later from Settings.</div>
+        <div class="table-wrap">
+          <table class="data-table" id="wiz-test-master-table">
+            <thead>
+              <tr>
+                <th>Test</th>
+                <th>Lower</th>
+                <th>Upper</th>
+                <th>Rate</th>
+                <th>Unit</th>
+              </tr>
+            </thead>
+            <tbody></tbody>
+          </table>
+        </div>
+      </div>
+
+      <div id="wizard-step-6" class="wizard-step wizard-form-step" style="display:none;">
+        <div class="wizard-form-title">Create Admin Account</div>
+        <label>Admin Username</label>
+        <input id="wiz-admin-user" placeholder="admin username" />
+        <label>Admin Password</label>
+        <input id="wiz-admin-pass" type="password" placeholder="admin password" />
+        <label>Confirm Admin Password</label>
+        <input id="wiz-admin-pass-confirm" type="password" placeholder="confirm password" />
+        <label>Recovery Secret</label>
+        <input id="wiz-admin-recovery" type="password" placeholder="recovery secret" />
+        <div class="muted">Recovery secret is required for secure password reset.</div>
+      </div>
+
+      <div class="wizard-dots" id="wizard-dots">
+        <span></span><span></span><span></span><span></span><span></span><span></span>
+      </div>
+      <div class="actions wizard-actions">
+        <button class="ghost" id="wiz-prev">Previous</button>
+        <button class="primary" id="wiz-next">Next</button>
+      </div>
+      <div class="muted wizard-status" id="wizard-status"></div>
+    </div>
+  </div>
+  <div id="login-screen" class="login-screen">
+    <div class="login-wrap">
+      <div class="login-brand">Path Lab Pro</div>
+      <div class="login-card login-card-emerald">
+        <h2>Sign In</h2>
+        <label>Username</label>
+        <input id="login-username" placeholder="Username" />
+        <label>Password</label>
+        <input id="login-password" type="password" placeholder="Password" />
+        <label class="login-remember">
+          <input id="login-remember" type="checkbox" />
+          <span>Remember Me</span>
+        </label>
+        <button class="primary login-btn" id="btn-login">Log In</button>
+        <div class="login-links">
+          <button class="ghost small" id="btn-forgot-password">Forgot Password?</button>
+          <button class="ghost small" id="btn-setup-admin">Setup First Admin</button>
+        </div>
+        <div class="muted" id="login-status"></div>
+      </div>
+      <div class="login-footer">Developed by PATH LAB CONNECT</div>
+    </div>
+  </div>
+  <div id="recover-screen" class="login-screen">
+    <div class="login-card">
+      <h2>Recover Admin Password</h2>
+      <div class="muted">Upload your recovery key file or paste key content.</div>
+      <label>Recovery Key File</label>
+      <div class="path-row">
+        <input id="recovery-key-file" placeholder="No file selected" readonly />
+        <button class="ghost" id="btn-recovery-browse">Browse</button>
+      </div>
+      <label>Recovery Key Content</label>
+      <textarea id="recovery-key-content" rows="4" placeholder="Paste recovery key content"></textarea>
+      <label>Username (optional if included in key)</label>
+      <input id="recovery-username" placeholder="username to recover" />
+      <label>New Password</label>
+      <input id="recovery-new-password" type="password" placeholder="New password (min 6 chars)" />
+      <label>Confirm New Password</label>
+      <input id="recovery-confirm-password" type="password" placeholder="Confirm new password" />
+      <div class="actions">
+        <button class="primary" id="btn-recovery-submit">Reset Password</button>
+        <button class="ghost" id="btn-recovery-back">Back to Login</button>
+      </div>
+      <div class="muted" id="recovery-status"></div>
+    </div>
+  </div>
+  <div id="sidebar-hover-zone" class="sidebar-hover-zone" aria-hidden="true"></div>
+  <div class="app" id="app-shell">
+    <aside class="sidebar" id="app-sidebar">
+      <div class="brand">
+        <img class="brand-full-logo" src="assets/logo-full.png" alt="Path Lab Pro"
+          onerror="this.style.display='none'; this.nextElementSibling.style.display='block';" />
+        <div class="brand-text" style="display:none;">Path Lab Pro</div>
+        <button type="button" class="sidebar-toggle-btn" id="btn-sidebar-toggle" title="Hide Sidebar" aria-label="Hide Sidebar">«</button>
+      </div>
+      <nav class="nav">
+        <div class="nav-section-title">Workflow</div>
+        <button class="nav-item active" data-tab="patient"><span class="nav-icon">👤</span> Patient Details</button>
+        <button class="nav-item" data-tab="tests"><span class="nav-icon">🧪</span> Select Tests</button>
+        <button class="nav-item" data-tab="generate"><span class="nav-icon">📄</span> Generate Report</button>
+        <button class="nav-item" data-tab="recent"><span class="nav-icon">🕒</span> Recent Patients</button>
+
+        <div class="nav-section-title">Operations</div>
+        <button class="nav-item" data-tab="whatsapp"><span class="nav-icon">📤</span> Report Dispatch Center</button>
+        <button class="nav-item" data-tab="drive"><span class="nav-icon">☁️</span> Upload to Drive</button>
+
+        <div class="nav-section-title">Insights</div>
+        <button class="nav-item" data-tab="revenue"><span class="nav-icon">💰</span> Revenue Intelligence</button>
+        <button class="nav-item role-admin-only plan-advanced" data-tab="analytics"><span class="nav-icon">📊</span>
+          Advanced Analytics</button>
+
+        <div class="nav-section-title">System</div>
+        <button class="nav-item" data-tab="users"><span class="nav-icon">👥</span> User Management</button>
+        <button class="nav-item" data-tab="settings"><span class="nav-icon">⚙️</span> Settings</button>
+        <button class="nav-item" data-tab="help"><span class="nav-icon">❓</span> Help</button>
+      </nav>
+      <div class="version-wrap">
+        <div class="version">V1.0.0</div>
+        <div class="made-by-cell">
+          <span class="made-by">Developed by PATH LAB CONNECT</span>
+        </div>
+      </div>
+    </aside>
+
+    <main class="content">
+      <header class="topbar">
+        <div class="title-wrap">
+          <button type="button" class="sidebar-corner-toggle" id="btn-sidebar-corner-toggle" title="Show / Pin Sidebar" aria-label="Show Sidebar">☰</button>
+          <div class="title" id="page-title">Enter Patient Details</div>
+        </div>
+        <div class="top-icons">
+          <div class="icon"></div>
+          <div class="icon"></div>
+          <div class="icon"></div>
+        </div>
+      </header>
+
+      <section class="panel">
+        <div class="tab patient active" data-tabpanel="patient">
+          <div class="form">
+            <label>Patient Name</label>
+            <input id="patient-name" placeholder="Patient Name" />
+
+            <div class="row">
+              <div class="col">
+                <label>Age</label>
+                <div class="age-row">
+                  <input id="age" placeholder="Age" />
+                  <select id="age-unit">
+                    <option>Years</option>
+                    <option>Months</option>
+                    <option>Days</option>
+                  </select>
+                </div>
+              </div>
+              <div class="col">
+                <label>Gender</label>
+                <div class="radio-row">
+                  <label><input type="radio" name="gender" value="Male" checked /> Male</label>
+                  <label><input type="radio" name="gender" value="Female" /> Female</label>
+                </div>
+              </div>
+            </div>
+
+            <label>Referring Doctor</label>
+            <select id="doctor">
+              <option value="Dr. Shamir Rahman MBBS, MS">Dr. Shamir Rahman MBBS, MS</option>
+              <option value="Other">Other</option>
+            </select>
+            <input id="doctor-other" placeholder="Enter Doctor Name" style="display:none;" />
+
+            <div class="row">
+              <div class="col">
+                <label>Collection Date</label>
+                <input id="collection-date" type="date" class="input-pill" />
+              </div>
+              <div class="col">
+                <label>Reporting Date</label>
+                <input id="reporting-date" type="date" class="input-pill" />
+              </div>
+            </div>
+
+            <label>WhatsApp Number</label>
+            <input id="whatsapp" placeholder="WhatsApp Number with country code" />
+            <label>Email</label>
+            <input id="patient-email" type="email" placeholder="Patient email (optional)" />
+
+            <div class="row">
+              <div class="col">
+                <label>Payment Mode</label>
+                <select id="payment">
+                  <option>Cash</option>
+                  <option>UPI</option>
+                  <option>Card</option>
+                  <option>Other</option>
+                </select>
+              </div>
+            </div>
+
+            <label class="toggle">
+              <input type="checkbox" id="color-abnormal" checked />
+              <span>Color Abnormal Values (Red)</span>
+            </label>
+          </div>
+          <button class="primary" id="next-tests">Next: Select Tests</button>
+        </div>
+
+        <div class="tab tests" data-tabpanel="tests">
+          <div class="tests-layout">
+            <!-- Left Selector Panel -->
+            <div class="tests-selector-panel">
+
+              <div class="tests-toggle-bar">
+                <button class="tests-toggle-btn active" data-tests-tab="individual">INDIVIDUAL TESTS</button>
+                <button class="tests-toggle-btn" data-tests-tab="packs">TEST PACKS</button>
+              </div>
+              <div class="selected-summary" id="selected-summary">
+                <div class="selected-summary-head">
+                  <div class="selected-summary-title">Selected Items</div>
+                  <button class="ghost small" id="btn-clear-selected">Clear All</button>
+                </div>
+                <div class="selected-group" id="selected-packs-group" hidden>
+                  <div class="selected-title">Selected Packs</div>
+                  <div class="selected-chips" id="selected-packs"></div>
+                </div>
+                <div class="selected-group" id="selected-tests-group" hidden>
+                  <div class="selected-title">Selected Tests</div>
+                  <div class="selected-chips" id="selected-tests"></div>
+                </div>
+              </div>
+              <div class="tests-subtab active" data-tests-subtab="individual">
+                <div class="tests-section individual-section">
+                  <div class="section-title">Individual Tests</div>
+                  <div class="search-box">
+                    <input id="test-search" type="text"
+                      placeholder="Search tests (e.g., LFT, Liver Function, CBC, Complete Blood Count)..." />
+                    <button class="ghost" id="clear-search">Clear</button>
+                  </div>
+                  <div class="cards" id="test-cards"></div>
+                </div>
+              </div>
+              <div class="tests-subtab" data-tests-subtab="packs">
+                <div class="tests-section packs-section">
+                  <div class="tests-section-head">
+                    <div class="section-title">Test Packs</div>
+                    <button class="ghost small role-admin-only requires-pywebview" id="btn-open-pack-manager">Manage
+                      Packs</button>
+                  </div>
+                  <div class="search-box pack-search">
+                    <input id="pack-search" type="text" placeholder="Search packs (e.g., CBC, Thyroid, Diabetes)..." />
+                    <button class="ghost" id="clear-pack-search">Clear</button>
+                  </div>
+                  <div class="pack-cards" id="pack-cards"></div>
+                  <div class="muted" id="pack-empty" hidden>No packs available yet.</div>
+                </div>
+              </div>
+
+              <div class="custom-tests">
+                <div class="custom-header">Custom Tests</div>
+                <button class="ghost" id="add-custom">+ Custom Test</button>
+                <div id="custom-list"></div>
+              </div>
+            </div>
+
+            <!-- Right Value Input Panel -->
+            <div class="tests-value-panel">
+              <div class="value-panel-header">
+                <h2>Test Fields</h2>
+                <div class="search-box field-search-box">
+                  <input id="field-search-input" type="text"
+                    placeholder="Search selected fields (e.g., glucose, urea)..." />
+                  <button class="ghost small" id="clear-field-search" style="display:none;">Clear</button>
+                </div>
+              </div>
+              <div class="results">
+                <div id="fields"></div>
+              </div>
+              <div class="value-panel-footer">
+                <button class="primary" id="generate-from-tests">Next: Generate Report ➡️</button>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <div class="tab generate" data-tabpanel="generate">
+          <div class="comment-box">
+            <div class="comment-title">Comments for Report</div>
+            <div class="comment-mode">
+              <label><input type="radio" name="comment-mode" value="no" checked /> No Comments</label>
+              <label><input type="radio" name="comment-mode" value="yes" /> Add Comments</label>
+            </div>
+            <div class="muted comment-note">
+              Select "Add Comments" only if you want test-wise notes. Leave blank to keep default comment.
+            </div>
+            <div id="test-comment-list"></div>
+            <div class="muted comment-note">
+              Each comment is mapped to its selected test in the final report comments section.
+            </div>
+          </div>
+          <div class="log" id="gen-log">Ready.</div>
+          <div class="summary-card amount-card">
+            <div class="summary-label">Total Amount (Auto)</div>
+            <div class="summary-value-wrapper">
+              <input type="number" id="gen-total-amount" class="editable-amount-input" value="0" />
+              <span class="edit-amount-icon" id="edit-amount-icon">✏️</span>
+            </div>
+          </div>
+          <div class="actions">
+            <button class="primary" id="btn-generate">Generate</button>
+            <button class="ghost" id="btn-print">Print</button>
+            <button class="ghost desktop-only" id="btn-open-folder">Go to Reports Folder</button>
+            <select id="open-report-mode" title="Open report format">
+              <option value="docx">DOCX</option>
+              <option value="colored_pdf">PDF (Coloured)</option>
+            </select>
+            <button class="ghost" id="btn-open-report">Open Report (Word/Preview)</button>
+            <button class="ghost" id="btn-clear">New Report</button>
+          </div>
+          <div class="report-preview-panel" id="report-preview-panel" hidden>
+            <div class="report-preview-toolbar">
+              <div class="preview-toolbar-left">
+                <span class="preview-toolbar-title">Report Preview</span>
+                <span class="preview-status-chip" id="preview-status-inline">Ready</span>
+              </div>
+              <div class="preview-toolbar-actions">
+                <button class="preview-btn active" id="preview-mode-docx">DOCX Preview</button>
+                <button class="preview-btn" id="preview-mode-colored">PDF (Coloured)</button>
+                <span class="preview-toolbar-label">Zoom</span>
+                <span class="preview-zoom-label" id="preview-zoom-label">90%</span>
+                <button class="preview-btn" id="preview-zoom-in">+</button>
+                <button class="preview-btn" id="preview-zoom-out">-</button>
+                <button class="preview-btn" id="preview-fit">Fit Page</button>
+                <button class="preview-btn" id="preview-print">Print</button>
+              </div>
+            </div>
+            <div class="report-preview-viewer" id="preview-viewer">
+              <div class="preview-loading" id="preview-loading" hidden>
+                <div class="preview-spinner"></div>
+                <div class="preview-loading-text">Generating Report...</div>
+                <div class="preview-progress-track">
+                  <div class="preview-progress-fill" id="preview-progress-fill"></div>
+                </div>
+                <div class="preview-progress-label" id="preview-progress-label">0%</div>
+              </div>
+              <div class="preview-paper-wrap">
+                <div class="preview-paper" id="preview-paper">
+                  <div class="preview-placeholder-inline">
+                    <div class="preview-placeholder-title">Live Preview</div>
+                    <div class="preview-placeholder-subtitle">Generate a report to see it here instantly.</div>
+                  </div>
+                </div>
+              </div>
+              <div class="preview-page-indicator" id="preview-page-indicator">Page 1 / 1</div>
+            </div>
+          </div>
+        </div>
+
+        <div class="tab drive" data-tabpanel="drive">
+          <div class="summary-grid">
+            <div class="summary-card">
+              <div class="summary-label">Drive Status</div>
+              <div class="summary-value" id="drive-status-text">Ready</div>
+            </div>
+            <div class="summary-card">
+              <div class="summary-label">Current Plan</div>
+              <div class="summary-value" id="drive-plan-text">-</div>
+            </div>
+            <div class="summary-card">
+              <div class="summary-label">Queued Uploads</div>
+              <div class="summary-value" id="drive-queued-text">0</div>
+            </div>
+          </div>
+          <div class="muted" id="drive-status-msg">Waiting...</div>
+          <div class="drive-actions">
+            <button class="ghost" id="btn-drive-refresh">Refresh Drive Status</button>
+            <button class="ghost" id="btn-drive-connect">Connect Google Drive</button>
+            <button class="ghost" id="btn-drive-credentials">Set Credentials File</button>
+            <button class="primary" id="btn-drive-upload">Upload Current Report</button>
+            <button class="ghost" id="btn-drive-retry">Retry Queue</button>
+            <button class="ghost" id="btn-drive-copy-link">Copy Latest Link</button>
+            <button class="ghost" id="btn-drive-open-link">Open Latest Link</button>
+            <button class="ghost" id="btn-drive-sync-from-cloud">Sync Reports from Drive</button>
+          </div>
+          <div class="drive-setup-card" id="drive-setup-view">
+            <div class="drive-setup-head">
+              <div class="section-title">Drive Setup Program</div>
+              <div class="muted" id="drive-setup-progress">0 / 5 completed</div>
+            </div>
+            <div class="drive-step-list">
+              <div class="drive-step" data-drive-step="plan">
+                <span class="drive-step-icon">[ ]</span>
+                <div class="drive-step-body">
+                  <div class="drive-step-title">1. Drive feature enabled in license</div>
+                  <div class="drive-step-meta">Requires Premium or Enterprise.</div>
+                </div>
+              </div>
+              <div class="drive-step" data-drive-step="credentials">
+                <span class="drive-step-icon">[ ]</span>
+                <div class="drive-step-body">
+                  <div class="drive-step-title">2. Select your own credentials.json</div>
+                  <div class="drive-step-meta">Use Set Credentials File button.</div>
+                </div>
+              </div>
+              <div class="drive-step" data-drive-step="connect">
+                <span class="drive-step-icon">[ ]</span>
+                <div class="drive-step-body">
+                  <div class="drive-step-title">3. Authenticate Google account</div>
+                  <div class="drive-step-meta">Click Connect Google Drive once.</div>
+                </div>
+              </div>
+              <div class="drive-step" data-drive-step="report">
+                <span class="drive-step-icon">[ ]</span>
+                <div class="drive-step-body">
+                  <div class="drive-step-title">4. Generate at least one report</div>
+                  <div class="drive-step-meta">Upload needs a report file.</div>
+                </div>
+              </div>
+              <div class="drive-step" data-drive-step="upload">
+                <span class="drive-step-icon">[ ]</span>
+                <div class="drive-step-body">
+                  <div class="drive-step-title">5. Upload and copy report link</div>
+                  <div class="drive-step-meta">Folder is auto-created by year/month.</div>
+                </div>
+              </div>
+            </div>
+            <div class="drive-guide">
+              <div class="drive-guide-title">Google Drive process</div>
+              <ol>
+                <li>Create Google Cloud project and enable Google Drive API.</li>
+                <li>Create OAuth Client ID as Desktop App and download <code>credentials.json</code>.</li>
+                <li>Use Set Credentials File, then Connect Google Drive for first login consent.</li>
+                <li>Generate report and use Upload Current Report or Push to Drive from Recent Patients.</li>
+                <li>App auto-creates Drive folder structure: <code>Path Lab Pro Reports / Year / Month</code>.</li>
+              </ol>
+              <div class="drive-link-title">Quick Setup Links</div>
+              <div class="drive-link-grid">
+                <a class="open-link drive-link-btn" href="https://console.cloud.google.com/" target="_blank"
+                  rel="noopener noreferrer">Google Cloud Console</a>
+                <a class="open-link drive-link-btn"
+                  href="https://console.cloud.google.com/apis/library/drive.googleapis.com" target="_blank"
+                  rel="noopener noreferrer">Enable Drive API</a>
+                <a class="open-link drive-link-btn" href="https://console.cloud.google.com/apis/credentials"
+                  target="_blank" rel="noopener noreferrer">Create Credentials</a>
+                <a class="open-link drive-link-btn" href="https://console.cloud.google.com/apis/credentials/consent"
+                  target="_blank" rel="noopener noreferrer">OAuth Consent Screen</a>
+              </div>
+              <div class="drive-guide-actions">
+                <button class="primary" id="btn-drive-go-generate">Go to Generate Report</button>
+              </div>
+            </div>
+          </div>
+          <div class="ops-dashboard" id="drive-dashboard-view" hidden>
+            <div class="ops-head">
+              <div>
+                <div class="section-title">Drive Sync Dashboard</div>
+                <div class="muted">Once setup is complete, this screen shows live upload activity instead of the setup
+                  guide.</div>
+              </div>
+              <div class="pill-badge" id="drive-sync-mode-text">manual</div>
+            </div>
+            <div class="summary-grid ops-grid">
+              <div class="summary-card">
+                <div class="summary-label">Latest File</div>
+                <div class="summary-value ops-value" id="drive-latest-file">-</div>
+              </div>
+              <div class="summary-card">
+                <div class="summary-label">Latest Link</div>
+                <div class="summary-value ops-value" id="drive-latest-link-text">Not available</div>
+              </div>
+              <div class="summary-card">
+                <div class="summary-label">Queue + Process</div>
+                <div class="summary-value ops-value" id="drive-dashboard-note">Waiting</div>
+              </div>
+            </div>
+            <div class="table-wrap">
+              <table class="data-table ops-table" id="drive-activity-table">
+                <thead>
+                  <tr>
+                    <th>Lab No</th>
+                    <th>Patient</th>
+                    <th>Date</th>
+                    <th>Drive State</th>
+                    <th>Link</th>
+                  </tr>
+                </thead>
+                <tbody></tbody>
+              </table>
+            </div>
+            <div class="recent-pagination-row">
+              <button class="ghost" id="drive-activity-prev">Prev</button>
+              <div class="muted" id="drive-activity-page-info">Page 1 / 1</div>
+              <button class="ghost" id="drive-activity-next">Next</button>
+            </div>
+          </div>
+        </div>
+
+        <div class="tab whatsapp" data-tabpanel="whatsapp">
+          <div class="tests-toggle-bar rdc-toggle-bar">
+            <button class="tests-toggle-btn active" id="rdc-tab-wa">WHATSAPP</button>
+            <button class="tests-toggle-btn" id="rdc-tab-email">EMAIL</button>
+          </div>
+          <div id="rdc-wa-panel">
+            <div class="summary-grid whatsapp-summary-grid">
+              <div class="summary-card">
+                <div class="summary-label">WhatsApp Status</div>
+                <div class="summary-value" id="wa-status-text">Setup Pending</div>
+              </div>
+              <div class="summary-card">
+                <div class="summary-label">Setup Ready</div>
+                <div class="summary-value" id="wa-sessions-text">No</div>
+              </div>
+              <div class="summary-card">
+                <div class="summary-label">Failed Today</div>
+                <div class="summary-value" id="wa-pending-text">0</div>
+              </div>
+              <div class="summary-card">
+                <div class="summary-label">Sent Today (Limit)</div>
+                <div class="summary-value" id="wa-sent-text">0 / 0</div>
+              </div>
+            </div>
+            <div class="muted" id="wa-status-msg">Complete the in-app setup and save your WhatsApp details. The app will
+              send the generated DOCX to the patient's saved number.</div>
+            <div class="drive-actions">
+              <button class="primary" id="btn-wa-save">Save WhatsApp Setup</button>
+              <button class="ghost" id="btn-wa-refresh">Refresh Status</button>
+              <button class="ghost" id="btn-wa-edit-setup">Edit Setup</button>
+              <button class="ghost" id="btn-wa-go-generate">Go to Generate Report</button>
+            </div>
+            <div class="drive-setup-card" id="wa-setup-view">
+              <div class="drive-setup-head">
+                <div class="section-title">WhatsApp Setup Program</div>
+                <div class="muted" id="wa-setup-progress">0 / 5 completed</div>
+              </div>
+              <div class="setup-form-grid">
+                <label class="setup-field">
+                  <span>Enable WhatsApp Auto Send</span>
+                  <input id="wa-enabled" type="checkbox" />
+                </label>
+                <label class="setup-field">
+                  <span>Auto Send on Report Generate</span>
+                  <input id="wa-auto-send" type="checkbox" checked />
+                </label>
+                <label class="setup-field setup-field-span-2">
+                  <span>Permanent Access Token</span>
+                  <input id="wa-access-token" type="password" placeholder="Paste Meta permanent access token" />
+                </label>
+                <label class="setup-field">
+                  <span>Phone Number ID</span>
+                  <input id="wa-phone-number-id" placeholder="Paste Phone Number ID" />
+                </label>
+                <label class="setup-field">
+                  <span>Business Account ID</span>
+                  <input id="wa-business-account-id" placeholder="Optional but recommended" />
+                </label>
+                <label class="setup-field">
+                  <span>Graph API Version</span>
+                  <input id="wa-api-version" value="v23.0" />
+                </label>
+                <label class="setup-field">
+                  <span>Default Country Code</span>
+                  <input id="wa-country-code" placeholder="91" />
+                </label>
+              </div>
+              <div class="drive-step-list">
+                <div class="drive-step" data-wa-step="enable">
+                  <span class="drive-step-icon">[ ]</span>
+                  <div class="drive-step-body">
+                    <div class="drive-step-title">1. Enable WhatsApp inside the app</div>
+                    <div class="drive-step-meta">All token setup is saved from this GUI only.</div>
+                  </div>
+                </div>
+                <div class="drive-step" data-wa-step="meta">
+                  <span class="drive-step-icon">[ ]</span>
+                  <div class="drive-step-body">
+                    <div class="drive-step-title">2. Create Meta app and add WhatsApp product</div>
+                    <div class="drive-step-meta">Use the official Meta dashboard links below.</div>
+                  </div>
+                </div>
+                <div class="drive-step" data-wa-step="token">
+                  <span class="drive-step-icon">[ ]</span>
+                  <div class="drive-step-body">
+                    <div class="drive-step-title">3. Paste token and phone number ID</div>
+                    <div class="drive-step-meta">No file editing is required outside the app.</div>
+                  </div>
+                </div>
+                <div class="drive-step" data-wa-step="country">
+                  <span class="drive-step-icon">[ ]</span>
+                  <div class="drive-step-body">
+                    <div class="drive-step-title">4. Set default country code</div>
+                    <div class="drive-step-meta">This helps format the patient's WhatsApp number correctly.</div>
+                  </div>
+                </div>
+                <div class="drive-step" data-wa-step="report">
+                  <span class="drive-step-icon">[ ]</span>
+                  <div class="drive-step-body">
+                    <div class="drive-step-title">5. Generate report and send DOCX to patient</div>
+                    <div class="drive-step-meta">The message includes the patient's name and the report file from the
+                      output folder.</div>
+                  </div>
+                </div>
+              </div>
+              <div class="drive-guide">
+                <div class="drive-guide-title">WhatsApp process</div>
+                <ol>
+                  <li>Create a Meta app, add the WhatsApp product, and collect the permanent access token.</li>
+                  <li>Paste the token, phone number ID, optional business account ID, and default country code directly
+                    in this app.</li>
+                  <li>Save setup. No webhook or external tunnel is required in this mode.</li>
+                  <li>Enter the patient's WhatsApp number in Patient Details.</li>
+                  <li>Generate the report. The app sends the generated DOCX from the report folder with a short
+                    patient-name message.</li>
+                </ol>
+                <div class="drive-link-title">Quick Setup Links</div>
+                <div class="drive-link-grid">
+                  <a class="open-link drive-link-btn" href="https://developers.facebook.com/apps/" target="_blank"
+                    rel="noopener noreferrer">Meta App Dashboard</a>
+                  <a class="open-link drive-link-btn"
+                    href="https://developers.facebook.com/docs/whatsapp/cloud-api/get-started" target="_blank"
+                    rel="noopener noreferrer">WhatsApp Get Started</a>
+                  <a class="open-link drive-link-btn"
+                    href="https://developers.facebook.com/docs/whatsapp/cloud-api/reference/messages" target="_blank"
+                    rel="noopener noreferrer">Messages API Reference</a>
+                </div>
+              </div>
+            </div>
+            <div class="ops-dashboard" id="wa-dashboard-view" hidden>
+              <div class="ops-head">
+                <div>
+                  <div class="section-title">WhatsApp Dispatch Dashboard</div>
+                  <div class="muted">After setup, this area tracks whether report messages were sent or failed.</div>
+                </div>
+                <div class="pill-badge" id="wa-mode-badge">direct send</div>
+              </div>
+              <div class="summary-grid ops-grid">
+                <div class="summary-card">
+                  <div class="summary-label">Phone Number ID</div>
+                  <div class="summary-value ops-value" id="wa-local-url-text">-</div>
+                </div>
+                <div class="summary-card">
+                  <div class="summary-label">Business Account ID</div>
+                  <div class="summary-value ops-value" id="wa-public-url-text">-</div>
+                </div>
+                <div class="summary-card">
+                  <div class="summary-label">API Version</div>
+                  <div class="summary-value ops-value" id="wa-api-version-text">-</div>
+                </div>
+                <div class="summary-card">
+                  <div class="summary-label">Last Note</div>
+                  <div class="summary-value ops-value" id="wa-last-note">Waiting</div>
+                </div>
+              </div>
+              <div class="ops-panels">
+                <div class="ops-panel">
+                  <div class="section-title">Send Status</div>
+                  <div class="table-wrap">
+                    <table class="data-table ops-table" id="wa-session-table">
+                      <thead>
+                        <tr>
+                          <th>Lab No</th>
+                          <th>Patient</th>
+                          <th>Phone</th>
+                          <th>Status</th>
+                          <th>Updated</th>
+                          <th>Detail</th>
+                          <th>Actions</th>
+                        </tr>
+                      </thead>
+                      <tbody></tbody>
+                    </table>
+                  </div>
+                </div>
+              </div>
+              <div class="ops-panel">
+                <div class="section-title">Recent WhatsApp Activity</div>
+                <div class="table-wrap">
+                  <table class="data-table ops-table" id="wa-activity-table">
+                    <thead>
+                      <tr>
+                        <th>Time</th>
+                        <th>Phone</th>
+                        <th>Direction</th>
+                        <th>Status</th>
+                        <th>Detail</th>
+                      </tr>
+                    </thead>
+                    <tbody></tbody>
+                  </table>
+                </div>
+              </div>
+            </div>
+          </div>
+          <div id="rdc-email-panel" hidden>
+            <div class="summary-grid whatsapp-summary-grid">
+              <div class="summary-card">
+                <div class="summary-label">Email Status</div>
+                <div class="summary-value" id="email-status-text">Setup Pending</div>
+              </div>
+              <div class="summary-card">
+                <div class="summary-label">SMTP Ready</div>
+                <div class="summary-value" id="email-ready-text">No</div>
+              </div>
+              <div class="summary-card">
+                <div class="summary-label">Sent Today (Limit)</div>
+                <div class="summary-value" id="email-sent-text">0 / 0</div>
+              </div>
+              <div class="summary-card">
+                <div class="summary-label">Remaining</div>
+                <div class="summary-value" id="email-remaining-text">0</div>
+              </div>
+            </div>
+            <div class="muted" id="email-status-msg">Configure Gmail SMTP and send PDF reports by email.</div>
+            <div class="drive-actions">
+              <button class="primary" id="btn-email-save">Save Email Setup</button>
+              <button class="ghost" id="btn-email-refresh">Refresh Status</button>
+              <button class="ghost" id="btn-email-edit-setup">Edit Setup</button>
+              <button class="ghost" id="btn-email-go-generate">Go to Generate Report</button>
+            </div>
+            <div class="drive-setup-card" id="email-setup-view">
+              <div class="drive-setup-head">
+                <div class="section-title">Email Setup Program</div>
+                <div class="muted" id="email-setup-progress">0 / 5 completed</div>
+              </div>
+              <div class="setup-form-grid">
+                <label class="setup-field">
+                  <span>Enable Email Dispatch</span>
+                  <input id="email-enabled" type="checkbox" />
+                </label>
+                <label class="setup-field">
+                  <span>Auto Send on Report Generate</span>
+                  <input id="email-auto-send" type="checkbox" />
+                </label>
+                <label class="setup-field">
+                  <span>SMTP Host</span>
+                  <input id="smtp-host" value="smtp.gmail.com" />
+                </label>
+                <label class="setup-field">
+                  <span>SMTP Port</span>
+                  <input id="smtp-port" value="587" />
+                </label>
+                <label class="setup-field">
+                  <span>Use TLS</span>
+                  <input id="smtp-use-tls" type="checkbox" checked />
+                </label>
+                <label class="setup-field">
+                  <span>Sender Name</span>
+                  <input id="email-sender-name" value="Path Lab Pro" />
+                </label>
+                <label class="setup-field setup-field-span-2">
+                  <span>Gmail Address</span>
+                  <input id="smtp-username" placeholder="you@gmail.com" />
+                </label>
+                <label class="setup-field setup-field-span-2">
+                  <span>Gmail App Password</span>
+                  <input id="smtp-password" type="password" placeholder="16-char app password" />
+                </label>
+              </div>
+              <div class="drive-step-list">
+                <div class="drive-step" data-email-step="enable">
+                  <span class="drive-step-icon">[ ]</span>
+                  <div class="drive-step-body">
+                    <div class="drive-step-title">1. Enable Email dispatch inside the app</div>
+                    <div class="drive-step-meta">Turn ON and save setup.</div>
+                  </div>
+                </div>
+                <div class="drive-step" data-email-step="gmail">
+                  <span class="drive-step-icon">[ ]</span>
+                  <div class="drive-step-body">
+                    <div class="drive-step-title">2. Use Gmail SMTP host and TLS</div>
+                    <div class="drive-step-meta">smtp.gmail.com, port 587, TLS enabled.</div>
+                  </div>
+                </div>
+                <div class="drive-step" data-email-step="credentials">
+                  <span class="drive-step-icon">[ ]</span>
+                  <div class="drive-step-body">
+                    <div class="drive-step-title">3. Save Gmail address + App Password</div>
+                    <div class="drive-step-meta">Use a Gmail App Password (not your main account password).</div>
+                  </div>
+                </div>
+                <div class="drive-step" data-email-step="report">
+                  <span class="drive-step-icon">[ ]</span>
+                  <div class="drive-step-body">
+                    <div class="drive-step-title">4. Generate at least one report</div>
+                    <div class="drive-step-meta">Report must be available for PDF attachment.</div>
+                  </div>
+                </div>
+                <div class="drive-step" data-email-step="send">
+                  <span class="drive-step-icon">[ ]</span>
+                  <div class="drive-step-body">
+                    <div class="drive-step-title">5. Send report from Dispatch Center</div>
+                    <div class="drive-step-meta">Use Email button in dispatch table.</div>
+                  </div>
+                </div>
+              </div>
+              <div class="drive-guide">
+                <div class="drive-guide-title">Email process (Gmail SMTP)</div>
+                <ol>
+                  <li>Enable 2-Step Verification on the Gmail account.</li>
+                  <li>Create an App Password from Google Account security settings.</li>
+                  <li>Paste Gmail address + App Password into this setup and save.</li>
+                  <li>Generate report and send using the Email action in RDC.</li>
+                </ol>
+              </div>
+            </div>
+            <div class="ops-dashboard" id="email-dashboard-view" hidden>
+              <div class="ops-head">
+                <div>
+                  <div class="section-title">Email Dispatch Dashboard</div>
+                  <div class="muted">Tracks email sends and failures from Report Dispatch Center.</div>
+                </div>
+                <div class="pill-badge" id="email-mode-badge">gmail smtp</div>
+              </div>
+              <div class="summary-grid ops-grid">
+                <div class="summary-card">
+                  <div class="summary-label">SMTP Host</div>
+                  <div class="summary-value ops-value" id="email-host-text">-</div>
+                </div>
+                <div class="summary-card">
+                  <div class="summary-label">SMTP User</div>
+                  <div class="summary-value ops-value" id="email-user-text">-</div>
+                </div>
+                <div class="summary-card">
+                  <div class="summary-label">TLS</div>
+                  <div class="summary-value ops-value" id="email-tls-text">-</div>
+                </div>
+                <div class="summary-card">
+                  <div class="summary-label">Last Note</div>
+                  <div class="summary-value ops-value" id="email-last-note">Waiting</div>
+                </div>
+              </div>
+              <div class="ops-panel">
+                <div class="section-title">Recent Email Dispatch</div>
+                <div class="table-wrap">
+                  <table class="data-table ops-table" id="email-dispatch-table">
+                    <thead>
+                      <tr>
+                        <th>Time</th>
+                        <th>Lab No</th>
+                        <th>Patient</th>
+                        <th>Recipient</th>
+                        <th>Status</th>
+                        <th>Detail</th>
+                      </tr>
+                    </thead>
+                    <tbody></tbody>
+                  </table>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <div class="tab recent" data-tabpanel="recent">
+          <div class="table-wrap">
+            <table class="data-table" id="recent-table">
+              <thead>
+                <tr>
+                  <th>Lab No</th>
+                  <th>Name</th>
+                  <th>Date</th>
+                  <th>Tests</th>
+                  <th>Action</th>
+                </tr>
+              </thead>
+              <tbody></tbody>
+            </table>
+          </div>
+          <div class="recent-pagination-row">
+            <button class="ghost" id="recent-prev">Prev</button>
+            <div class="muted" id="recent-page-info">Page 1 / 1</div>
+            <button class="ghost" id="recent-next">Next</button>
+            <button class="ghost" id="btn-recent-sync-drive" title="Download web-generated reports from Google Drive">Sync from Drive</button>
+          </div>
+        </div>
+
+        <div class="tab revenue" data-tabpanel="revenue">
+          <div class="rev-exec-strip">
+            <div class="rev-range-pills">
+              <button class="rev-range-btn active" data-range="today">Today</button>
+              <button class="rev-range-btn" data-range="7d">Week</button>
+              <button class="rev-range-btn" data-range="30d">Month</button>
+            </div>
+            <div class="rev-range-controls">
+              <select id="rev-range" class="rev-range-select">
+                <option value="7d">Last 7 Days</option>
+                <option value="30d" selected>Last 30 Days</option>
+                <option value="this_month">This Month</option>
+                <option value="this_year">This Year</option>
+                <option value="custom">Custom</option>
+              </select>
+              <input id="rev-start" type="date" />
+              <input id="rev-end" type="date" />
+              <button class="primary" id="btn-rev-apply">Apply</button>
+            </div>
+          </div>
+
+          <div class="rev-kpi-strip">
+            <div class="exec-kpi">
+              <div class="exec-kpi-label">Total Revenue</div>
+              <div class="exec-kpi-value" id="rev-kpi-total">0</div>
+              <div class="exec-kpi-foot" id="rev-kpi-total-sub">Selected period</div>
+            </div>
+            <div class="exec-kpi">
+              <div class="exec-kpi-label">Growth vs Previous</div>
+              <div class="exec-kpi-value" id="rev-kpi-growth">0%</div>
+              <div class="exec-kpi-foot" id="rev-kpi-growth-status">Stable</div>
+            </div>
+            <div class="exec-kpi">
+              <div class="exec-kpi-label">Total Tests Done</div>
+              <div class="exec-kpi-value" id="rev-kpi-tests">0</div>
+              <div class="exec-kpi-foot">Selected period</div>
+            </div>
+            <div class="exec-kpi">
+              <div class="exec-kpi-label">Unique Patients</div>
+              <div class="exec-kpi-value" id="rev-kpi-patients">0</div>
+              <div class="exec-kpi-foot">Selected period</div>
+            </div>
+            <div class="exec-kpi">
+              <div class="exec-kpi-label">Avg Revenue / Patient</div>
+              <div class="exec-kpi-value" id="rev-kpi-avg">0</div>
+              <div class="exec-kpi-foot">Selected period</div>
+            </div>
+          </div>
+
+          <div class="rev-insight-banner" id="rev-insight-banner"></div>
+
+          <div class="rev-chart-card">
+            <div class="rev-chart-head">
+              <div>
+                <div class="rev-chart-title">Revenue vs Test Volume</div>
+                <div class="rev-chart-sub">Hover a day to see revenue + volume.</div>
+              </div>
+              <div class="rev-chart-legend">
+                <span><em class="legend-dot revenue"></em>Revenue</span>
+                <span><em class="legend-dot volume"></em>Tests</span>
+              </div>
+            </div>
+            <canvas id="rev-combo-chart" height="140"></canvas>
+          </div>
+
+          <div class="rev-breakdown-grid">
+            <div class="rev-break-card">
+              <div class="rev-break-title">By Test Contribution</div>
+              <div class="rev-break-list" id="rev-by-test-list"></div>
+            </div>
+            <div class="rev-break-card">
+              <div class="rev-break-title">By Payment Mode</div>
+              <div class="rev-break-split">
+                <canvas id="rev-payment-donut" height="140"></canvas>
+                <div class="rev-break-list" id="rev-payment-list"></div>
+              </div>
+            </div>
+            <div class="rev-break-card">
+              <div class="rev-break-title">By Technician</div>
+              <div class="rev-break-list" id="rev-tech-list"></div>
+            </div>
+            <div class="rev-break-card">
+              <div class="rev-break-title">By Time of Day</div>
+              <div class="rev-break-list" id="rev-time-list"></div>
+            </div>
+          </div>
+
+          <div class="rev-performers">
+            <div class="rev-perf-card">
+              <div class="rev-perf-label">Top Test</div>
+              <div class="rev-perf-value" id="rev-top-test">-</div>
+            </div>
+            <div class="rev-perf-card">
+              <div class="rev-perf-label">Top Technician</div>
+              <div class="rev-perf-value" id="rev-top-tech">-</div>
+            </div>
+            <div class="rev-perf-card">
+              <div class="rev-perf-label">Peak Day</div>
+              <div class="rev-perf-value" id="rev-peak-day">-</div>
+            </div>
+          </div>
+
+          <div class="rev-actions role-admin-only">
+            <button class="primary" id="btn-rev-weekly-report">Generate Weekly Report</button>
+            <button class="ghost" id="btn-rev-whatsapp">Send Summary on WhatsApp</button>
+            <button class="ghost" id="btn-rev-export-csv">Export CSV</button>
+            <button class="ghost" id="btn-rev-export-xls">Export Excel</button>
+          </div>
+          <div class="muted" id="rev-export-status"></div>
+        </div>
+
+        <div class="tab analytics plan-advanced" data-tabpanel="analytics">
+          <div class="analytics-filter-bar">
+            <select id="analytics-range">
+              <option value="7d">Last 7 Days</option>
+              <option value="30d" selected>Last 30 Days</option>
+              <option value="90d">Last 90 Days</option>
+              <option value="365d">Last 365 Days</option>
+            </select>
+            <select id="analytics-test-filter">
+              <option value="all">All Tests</option>
+            </select>
+            <select id="analytics-tech-filter">
+              <option value="all">All Technicians</option>
+            </select>
+            <select id="analytics-payment-filter">
+              <option value="all">All Payment Modes</option>
+            </select>
+            <button class="primary" id="btn-refresh-analytics">Apply Filters</button>
+          </div>
+
+          <div class="analytics-score-grid">
+            <div class="score-card">
+              <div class="score-ring" id="an-rev-score-ring"><span id="an-rev-score">0</span></div>
+              <div class="score-label">Revenue Trend Score</div>
+              <div class="score-sub" id="an-rev-score-status">Stable</div>
+            </div>
+            <div class="score-card">
+              <div class="score-ring" id="an-eff-score-ring"><span id="an-eff-score">0</span></div>
+              <div class="score-label">Efficiency Score</div>
+              <div class="score-sub" id="an-eff-score-status">Normal</div>
+            </div>
+            <div class="score-card">
+              <div class="score-ring" id="an-load-score-ring"><span id="an-load-score">0</span></div>
+              <div class="score-label">Lab Load Index</div>
+              <div class="score-sub" id="an-load-score-status">Balanced</div>
+            </div>
+          </div>
+
+          <div class="analytics-chart-grid">
+            <div class="analytics-card">
+              <div class="card-title">Revenue Trend</div>
+              <canvas id="chart-analytics-revenue" height="160"></canvas>
+            </div>
+            <div class="analytics-card">
+              <div class="card-title">Test Volume Trend</div>
+              <canvas id="chart-analytics-volume" height="160"></canvas>
+            </div>
+          </div>
+
+          <div class="analytics-split-grid">
+            <div class="analytics-card">
+              <div class="card-title">Test Intelligence</div>
+              <div class="tri-grid">
+                <div>
+                  <div class="tri-title">Top Tests</div>
+                  <div id="an-top-tests"></div>
+                </div>
+                <div>
+                  <div class="tri-title">Declining</div>
+                  <div id="an-declining-tests"></div>
+                </div>
+                <div>
+                  <div class="tri-title">Emerging</div>
+                  <div id="an-emerging-tests"></div>
+                </div>
+              </div>
+            </div>
+            <div class="analytics-card">
+              <div class="card-title">Patient Analytics</div>
+              <div class="patient-analytics">
+                <canvas id="chart-analytics-patients" height="160"></canvas>
+                <div class="patient-stats">
+                  <div><strong>New:</strong> <span id="an-new-patients">0</span></div>
+                  <div><strong>Returning:</strong> <span id="an-returning-patients">0</span></div>
+                  <div><strong>Avg Visits:</strong> <span id="an-avg-visits">0</span></div>
+                  <div class="age-group-grid" id="an-age-groups"></div>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <div class="analytics-split-grid">
+            <div class="analytics-card">
+              <div class="card-title">Activity Heatmap</div>
+              <div class="heatmap" id="an-heatmap"></div>
+            </div>
+            <div class="analytics-card">
+              <div class="card-title">Revenue Forecast</div>
+              <div class="forecast-value" id="an-forecast-next">-</div>
+              <canvas id="chart-analytics-forecast" height="120"></canvas>
+              <div class="card-title">Anomaly Detection</div>
+              <div id="an-anomalies"></div>
+            </div>
+          </div>
+        </div>
+
+        <div class="tab users role-admin-only plan-multiuser" data-tabpanel="users">
+          <div class="muted">Developer controls: edit username, role, active status, and reset any user password.</div>
+          <div class="form">
+            <div class="row">
+              <div class="col">
+                <label>Username</label>
+                <input id="new-user-name" placeholder="username" />
+              </div>
+              <div class="col">
+                <label>Role</label>
+                <select id="new-user-role">
+                  <option value="technician">technician</option>
+                  <option value="viewer">viewer</option>
+                  <option value="admin">admin</option>
+                </select>
+              </div>
+            </div>
+            <label>Temporary Password</label>
+            <input id="new-user-pass" type="password" placeholder="temporary password" />
+            <button class="primary" id="btn-create-user">Create User</button>
+            <label>App Startup Login</label>
+            <select id="user-auth-required">
+              <option value="true">Password Required</option>
+              <option value="false">No Password (Direct Open)</option>
+            </select>
+            <button class="ghost" id="btn-save-user-auth">Save Login Mode</button>
+            <div class="muted" id="users-status"></div>
+          </div>
+          <div class="table-wrap">
+            <table class="data-table" id="users-table">
+              <thead>
+                <tr>
+                  <th>User</th>
+                  <th>Role</th>
+                  <th>Active</th>
+                  <th>Action</th>
+                </tr>
+              </thead>
+              <tbody></tbody>
+            </table>
+          </div>
+        </div>
+
+        <div class="tab help" data-tabpanel="help">
+          <div class="help-layout" id="help-top">
+            <aside class="help-toc">
+              <a href="#help-overview">Overview</a>
+              <a href="#help-quickstart">Quick Start</a>
+              <a href="#help-workflow">Patient + Test Workflow</a>
+              <a href="#help-drive">Drive Workflow</a>
+              <a href="#help-roles">Roles & Permissions</a>
+              <a href="#help-shortcuts">Shortcuts</a>
+              <a href="#help-troubleshooting">Troubleshooting</a>
+              <a href="#help-paths">Data & Paths</a>
+            </aside>
+            <div class="help-content">
+              <section id="help-overview" class="help-section">
+                <h3>Overview</h3>
+                <p>Path Lab Pro is an offline-first report management app with role-based access, license-gated premium
+                  features, and DOCX report generation from lab templates.</p>
+                <div class="help-shot">
+                  <div class="help-shot-title">Screenshot Placeholder</div>
+                  <img src="assets/help/placeholder.svg" alt="Overview placeholder" />
+                  <div class="muted">Replace with final screenshot: Dashboard Overview</div>
+                </div>
+                <a class="open-link" href="#help-top">Back to Top</a>
+              </section>
+
+              <section id="help-quickstart" class="help-section">
+                <h3>Quick Start</h3>
+                <ol>
+                  <li>Complete first-run Setup Wizard (clinic details, test master, first admin).</li>
+                  <li>Sign in with admin/technician/viewer credentials.</li>
+                  <li>Activate license from Settings → License Plan.</li>
+                  <li>Configure output path, printer, and backup settings.</li>
+                </ol>
+                <div class="help-shot">
+                  <div class="help-shot-title">Screenshot Placeholder</div>
+                  <img src="assets/help/placeholder.svg" alt="Quick start placeholder" />
+                  <div class="muted">Replace with final screenshot: Setup Wizard Flow</div>
+                </div>
+                <a class="open-link" href="#help-top">Back to Top</a>
+              </section>
+
+              <section id="help-workflow" class="help-section">
+                <h3>Patient + Test Workflow</h3>
+                <ol>
+                  <li>Fill patient details.</li>
+                  <li>Select one or more tests and enter values.</li>
+                  <li>Open Generate tab and add optional test-wise comments.</li>
+                  <li>Click Generate, then use Print / Open Report / Go to Reports Folder.</li>
+                </ol>
+                <div class="help-shot">
+                  <div class="help-shot-title">Screenshot Placeholder</div>
+                  <img src="assets/help/placeholder.svg" alt="Workflow placeholder" />
+                  <div class="muted">Replace with final screenshot: Generate Tab</div>
+                </div>
+                <a class="open-link" href="#help-top">Back to Top</a>
+              </section>
+
+              <section id="help-drive" class="help-section">
+                <h3>Drive Workflow (Premium / Enterprise)</h3>
+                <ul>
+                  <li>Place Google OAuth desktop `credentials.json` in `credentials/`.</li>
+                  <li>Use Drive tab → Connect Google Drive once.</li>
+                  <li>Generate report: Enterprise auto-upload starts automatically, Premium uses manual push.</li>
+                  <li>Or use Drive tab → Upload Current Report for manual upload.</li>
+                  <li>Share link appears after successful upload.</li>
+                </ul>
+                <div class="help-shot">
+                  <div class="help-shot-title">Screenshot Placeholder</div>
+                  <img src="assets/help/placeholder.svg" alt="Drive placeholder" />
+                  <div class="muted">Replace with final screenshot: Drive Setup + Share Link</div>
+                </div>
+                <a class="open-link" href="#help-top">Back to Top</a>
+              </section>
+
+              <section id="help-roles" class="help-section">
+                <h3>Roles & Permissions</h3>
+                <ul>
+                  <li>Admin: full access including users, settings, backups, analytics.</li>
+                  <li>Technician: patient, tests, generate, print, recent, limited settings.</li>
+                  <li>Viewer: read-only operations, open/print recent reports, limited settings.</li>
+                </ul>
+                <a class="open-link" href="#help-top">Back to Top</a>
+              </section>
+
+              <section id="help-shortcuts" class="help-section">
+                <h3>Shortcuts</h3>
+                <ul>
+                  <li><strong>Ctrl+G</strong>: Generate</li>
+                  <li><strong>Ctrl+P</strong>: Generate and Print</li>
+                  <li><strong>Ctrl+U</strong>: Upload current report to Drive (if enabled)</li>
+                  <li><strong>Ctrl+R</strong>: Open Settings Output Folder</li>
+                  <li><strong>Ctrl+N</strong>: New Report / clear fields</li>
+                  <li><strong>F1</strong>: Open Help Center</li>
+                </ul>
+                <a class="open-link" href="#help-top">Back to Top</a>
+              </section>
+
+              <section id="help-troubleshooting" class="help-section">
+                <h3>Troubleshooting</h3>
+                <ul>
+                  <li>Rate limited on license activation: wait for cooldown and retry.</li>
+                  <li>Token expiry missing: ensure server validate endpoint returns expiry fields.</li>
+                  <li>Drive auth fails: verify `credentials.json` exists and Google Drive API is enabled.</li>
+                  <li>No printer: app will show print errors; open report file manually.</li>
+                  <li>Folder open fails: verify Output Folder path and permissions in Settings.</li>
+                </ul>
+                <a class="open-link" href="#help-top">Back to Top</a>
+              </section>
+
+              <section id="help-paths" class="help-section">
+                <h3>Data & Paths</h3>
+                <ul>
+                  <li>Output folder: Settings → Output and Database Paths.</li>
+                  <li>Database: configurable SQLite path from Settings.</li>
+                  <li>License cache: `config/license.json` plus runtime backup in app data.</li>
+                  <li>Drive credentials: `credentials/credentials.json`.</li>
+                  <li>Drive token: `tokens/token.json`.</li>
+                  <li>Recovery keys: app data `recovery_keys/`.</li>
+                </ul>
+                <div class="help-shot">
+                  <div class="help-shot-title">Screenshot Placeholder</div>
+                  <img src="assets/help/placeholder.svg" alt="Settings paths placeholder" />
+                  <div class="muted">Replace with final screenshot: Paths and Settings</div>
+                </div>
+                <a class="open-link" href="#help-top">Back to Top</a>
+              </section>
+            </div>
+          </div>
+        </div>
+
+        <div class="tab settings" data-tabpanel="settings">
+          <div class="settings-header">
+            <!-- Context-Aware Settings Search Bar -->
+            <div class="search-box settings-search-box">
+              <input id="settings-search" placeholder="Search settings, specific fields, test master, printer, backups..." />
+              <button class="ghost small" id="btn-settings-clear-search" style="display:none;">Clear</button>
+            </div>
+            <div class="muted settings-search-scope" id="settings-search-scope" style="display:none;"></div>
+          </div>
+
+          <!-- Settings Home Menu (Categories List) -->
+          <div id="settings-home">
+            <div class="settings-category-list">
+              <div class="settings-category-group">
+                <div class="settings-category-group-title">General</div>
+                <button class="settings-category-btn role-tech-up" data-settings-group="clinic">
+                  <span class="category-icon" style="background:#007aff;">🏢</span>
+                  <span class="category-label">Clinic Details</span>
+                  <span class="category-chevron">›</span>
+                </button>
+                <button class="settings-category-btn role-viewer-up" data-settings-group="appearance">
+                  <span class="category-icon" style="background:#5856d6;">🎨</span>
+                  <span class="category-label">Appearance</span>
+                  <span class="category-chevron">›</span>
+                </button>
+                <button class="settings-category-btn role-viewer-up" data-settings-group="license">
+                  <span class="category-icon" style="background:#ff9500;">🔑</span>
+                  <span class="category-label">License Plan</span>
+                  <span class="category-chevron">›</span>
+                </button>
+              </div>
+
+              <div class="settings-category-group">
+                <div class="settings-category-group-title">Printing & Output</div>
+                <button class="settings-category-btn role-viewer-up" data-settings-group="printer">
+                  <span class="category-icon" style="background:#4cd964;">🖨️</span>
+                  <span class="category-label">Printer Settings</span>
+                  <span class="category-chevron">›</span>
+                </button>
+                <button class="settings-category-btn role-admin-only" data-settings-group="paths">
+                  <span class="category-icon" style="background:#5ac8fa;">📂</span>
+                  <span class="category-label">Output & Database Paths</span>
+                  <span class="category-chevron">›</span>
+                </button>
+              </div>
+
+              <div class="settings-category-group">
+                <div class="settings-category-group-title">Lab Configuration</div>
+                <button class="settings-category-btn role-admin-only" data-settings-group="labnum">
+                  <span class="category-icon" style="background:#ff3b30;">🔢</span>
+                  <span class="category-label">Lab Number Settings</span>
+                  <span class="category-chevron">›</span>
+                </button>
+                <button class="settings-category-btn role-admin-only" data-settings-group="testmaster">
+                  <span class="category-icon" style="background:#ffcc00;">🧪</span>
+                  <span class="category-label">Test Master</span>
+                  <span class="category-chevron">›</span>
+                </button>
+                <button class="settings-category-btn role-admin-only" data-settings-group="testmanager">
+                  <span class="category-icon" style="background:#34aadc;">📄</span>
+                  <span class="category-label">Test Manager</span>
+                  <span class="category-chevron">›</span>
+                </button>
+              </div>
+
+              <div class="settings-category-group">
+                <div class="settings-category-group-title">Security</div>
+                <button class="settings-category-btn role-viewer-up" data-settings-group="password">
+                  <span class="category-icon" style="background:#8e8e93;">🔒</span>
+                  <span class="category-label">Change My Password</span>
+                  <span class="category-chevron">›</span>
+                </button>
+                <button class="settings-category-btn role-admin-only" data-settings-group="recovery">
+                  <span class="category-icon" style="background:#ff2d55;">🛡️</span>
+                  <span class="category-label">Admin Recovery Secret</span>
+                  <span class="category-chevron">›</span>
+                </button>
+              </div>
+
+              <div class="settings-category-group">
+                <div class="settings-category-group-title">Backup & Updates</div>
+                <button class="settings-category-btn role-admin-only" data-settings-group="backup">
+                  <span class="category-icon" style="background:#4cd964;">💾</span>
+                  <span class="category-label">Backup & Restore</span>
+                  <span class="category-chevron">›</span>
+                </button>
+                <button class="settings-category-btn role-viewer-up" data-settings-group="updates">
+                  <span class="category-icon" style="background:#007aff;">🔄</span>
+                  <span class="category-label">Update Manager</span>
+                  <span class="category-chevron">›</span>
+                </button>
+              </div>
+            </div>
+
+            <div class="actions">
+              <button class="ghost" id="btn-reload-settings">Reload All</button>
+            </div>
+            <div class="muted" id="settings-status"></div>
+          </div>
+
+          <!-- Dynamic Settings Search Results List -->
+          <div id="settings-search-results" style="display:none;">
+            <div class="settings-search-results-title">Search Results</div>
+            <div class="settings-search-results-list" id="settings-search-results-list"></div>
+          </div>
+
+          <!-- Settings Inner Detail Pages Container -->
+          <div class="settings-pages-container">
+
+            <!-- 1. Clinic Details -->
+            <div class="settings-group-page role-tech-up" id="settings-page-clinic" style="display:none;">
+              <div class="settings-inner-header">
+                <button class="ghost small btn-settings-back">‹ Settings</button>
+                <h3>Clinic Details</h3>
+              </div>
+              <div class="form">
+                <label>Clinic Name</label>
+                <input id="set-clinic-name" placeholder="Clinic Name" />
+                <label>Owner Name</label>
+                <input id="set-owner-name" placeholder="Owner Name" />
+                <label>Email (for license key communication)</label>
+                <input id="set-license-email" placeholder="Email address" />
+                <label>Lab Region / Place</label>
+                <input id="set-lab-region" placeholder="Lab Region / Place" />
+                <label>Clinic Address</label>
+                <input id="set-clinic-address" placeholder="Clinic Address" />
+                <label>Clinic Phone</label>
+                <input id="set-clinic-phone" placeholder="Clinic Phone" />
+                <button class="primary" id="btn-save-clinic">Save Clinic Details</button>
+              </div>
+            </div>
+
+            <!-- 2. Printer Settings -->
+            <div class="settings-group-page role-viewer-up" id="settings-page-printer" style="display:none;">
+              <div class="settings-inner-header">
+                <button class="ghost small btn-settings-back">‹ Settings</button>
+                <h3>Printer Settings</h3>
+              </div>
+              <div class="form">
+                <label>Connected Printer</label>
+                <select id="set-printer-name"></select>
+                <div class="actions">
+                  <button class="ghost" id="btn-refresh-printers">Refresh Printers</button>
+                  <button class="ghost" id="btn-test-printer">Test Printer</button>
+                  <button class="primary" id="btn-save-printer">Save Printer</button>
+                </div>
+              </div>
+            </div>
+
+            <!-- 3. Lab Number Settings -->
+            <div class="settings-group-page role-admin-only" id="settings-page-labnum" style="display:none;">
+              <div class="settings-inner-header">
+                <button class="ghost small btn-settings-back">‹ Settings</button>
+                <h3>Lab Number Settings</h3>
+              </div>
+              <div class="form">
+                <label>Lab Prefix</label>
+                <input id="set-lab-prefix" placeholder="UPL" />
+                <label>Next Lab Counter (numeric)</label>
+                <input id="set-lab-counter" placeholder="0" />
+                <button class="primary" id="btn-save-lab">Save Lab Number Settings</button>
+              </div>
+            </div>
+
+            <!-- 4. Appearance -->
+            <div class="settings-group-page role-viewer-up" id="settings-page-appearance" style="display:none;">
+              <div class="settings-inner-header">
+                <button class="ghost small btn-settings-back">‹ Settings</button>
+                <h3>Appearance</h3>
+              </div>
+              <div class="form">
+                <label>Theme</label>
+                <select id="set-theme">
+                  <option value="aurora_luxe">Aurora Luxe (Default)</option>
+                  <option value="pastel_classic">Pastel Classic</option>
+                  <option value="clinical_blue">Clinical Blue Premium</option>
+                  <option value="emerald_professional">Emerald Professional</option>
+                  <option value="dark_slate">Dark Slate Premium</option>
+                  <option value="golden_royale">Golden Royale Signature</option>
+                </select>
+                <div class="muted">Theme preview applies instantly. Click Save Theme to persist for this system.</div>
+                <button class="primary" id="btn-save-theme">Save Theme</button>
+              </div>
+            </div>
+
+            <!-- 5. License Plan -->
+            <div class="settings-group-page role-viewer-up" id="settings-page-license" style="display:none;">
+              <div class="settings-inner-header">
+                <button class="ghost small btn-settings-back">‹ Settings</button>
+                <h3>License Plan</h3>
+              </div>
+              <div class="form">
+                <div class="summary-grid">
+                  <div class="summary-card">
+                    <div class="summary-label">Current Plan</div>
+                    <div class="summary-value" id="set-plan-name">-</div>
+                  </div>
+                  <div class="summary-card">
+                    <div class="summary-label">Expires On</div>
+                    <div class="summary-value" id="set-plan-expiry">-</div>
+                  </div>
+                  <div class="summary-card">
+                    <div class="summary-label">Days Left</div>
+                    <div class="summary-value" id="set-plan-days">-</div>
+                  </div>
+                </div>
+                <label>Activate License Key</label>
+                <textarea id="set-license-key" rows="3" placeholder="Paste license key"></textarea>
+                <label>Local Public Key Path</label>
+                <input id="set-license-public-key-path"
+                  placeholder="Optional: C:\\ProgramData\\PathLabPro\\data\\license_public.pem" />
+                <div class="actions">
+                  <button class="ghost" id="btn-set-activate-license">Activate</button>
+                  <button class="ghost" id="btn-sync-device-now">Sync Device Now</button>
+                </div>
+                <div class="muted">If your server signs licenses with RSA, point this to the local public key PEM.</div>
+                <div class="muted" id="set-license-status"></div>
+              </div>
+            </div>
+
+            <!-- 6. Change My Password -->
+            <div class="settings-group-page role-viewer-up" id="settings-page-password" style="display:none;">
+              <div class="settings-inner-header">
+                <button class="ghost small btn-settings-back">‹ Settings</button>
+                <h3>Change My Password</h3>
+              </div>
+              <div class="form">
+                <label>Current Password</label>
+                <input id="set-current-password" type="password" placeholder="Current password" />
+                <label>New Password</label>
+                <input id="set-new-password" type="password" placeholder="New password" />
+                <label>Confirm New Password</label>
+                <input id="set-confirm-password" type="password" placeholder="Confirm password" />
+                <button class="primary" id="btn-change-password">Change Password</button>
+              </div>
+            </div>
+
+            <!-- 7. Admin Recovery Secret -->
+            <div class="settings-group-page role-admin-only" id="settings-page-recovery" style="display:none;">
+              <div class="settings-inner-header">
+                <button class="ghost small btn-settings-back">‹ Settings</button>
+                <h3>Admin Recovery Secret</h3>
+              </div>
+              <div class="form">
+                <div class="muted">Use this to securely rotate admin recovery access.</div>
+                <label>Current Admin Password</label>
+                <input id="set-recovery-current-password" type="password" placeholder="Current admin password" />
+                <label>New Recovery Secret</label>
+                <input id="set-recovery-secret" type="password" placeholder="New recovery secret (min 6 chars)" />
+                <button class="primary" id="btn-save-recovery-secret">Save Recovery Secret</button>
+              </div>
+            </div>
+
+            <!-- 8. Output and Database Paths -->
+            <div class="settings-group-page role-admin-only" id="settings-page-paths" style="display:none;">
+              <div class="settings-inner-header">
+                <button class="ghost small btn-settings-back">‹ Settings</button>
+                <h3>Output and Database Paths</h3>
+              </div>
+              <div class="form">
+                <label>Output Folder Path</label>
+                <div class="path-row">
+                  <input id="set-output-dir" placeholder="C:\\Users\\...\\Documents\\Path Lab Connect\\reports" />
+                  <button class="ghost" id="btn-browse-output">Browse</button>
+                </div>
+                <label>Archive Folder Path</label>
+                <div class="path-row">
+                  <input id="set-archive-dir" placeholder="C:\\Users\\...\\Documents\\Path Lab Connect\\archive" />
+                  <button class="ghost" id="btn-browse-archive">Browse</button>
+                </div>
+                <label>Database Path</label>
+                <div class="path-row">
+                  <input id="set-db-path"
+                    placeholder="C:\\Users\\...\\Documents\\Path Lab Connect\\data\\combined_reports.sqlite3" />
+                  <button class="ghost" id="btn-browse-db">Browse</button>
+                </div>
+                <button class="primary" id="btn-save-paths">Save Path Settings</button>
+              </div>
+            </div>
+
+            <!-- 9. Backup & Restore -->
+            <div class="settings-group-page role-admin-only" id="settings-page-backup" style="display:none;">
+              <div class="settings-inner-header">
+                <button class="ghost small btn-settings-back">‹ Settings</button>
+                <h3>Backup & Restore</h3>
+              </div>
+              <div class="form">
+                <label>Auto Backup Enabled</label>
+                <select id="set-backup-enabled">
+                  <option value="true">Enabled</option>
+                  <option value="false">Disabled</option>
+                </select>
+                <label>Backup Retention (days)</label>
+                <input id="set-backup-retention" placeholder="30" />
+                <label>Backup Directory</label>
+                <div class="path-row">
+                  <input id="set-backup-dir" placeholder="C:\\Users\\...\\Documents\\UniquePathLab_Backups" />
+                  <button class="ghost" id="btn-browse-backup">Browse</button>
+                </div>
+                <div class="actions">
+                  <button class="ghost" id="btn-create-backup">Create Backup Now</button>
+                  <button class="ghost" id="btn-list-backups">Refresh Backup List</button>
+                  <button class="primary" id="btn-save-backup">Save Backup Settings</button>
+                </div>
+                <div class="table-wrap">
+                  <table class="data-table" id="backup-table">
+                    <thead>
+                      <tr>
+                        <th>Name</th>
+                        <th>Modified</th>
+                        <th>Size</th>
+                        <th>Action</th>
+                      </tr>
+                    </thead>
+                    <tbody></tbody>
+                  </table>
+                </div>
+              </div>
+            </div>
+
+            <!-- 10. Test Master -->
+            <div class="settings-group-page role-admin-only" id="settings-page-testmaster" style="display:none;">
+              <div class="settings-inner-header">
+                <button class="ghost small btn-settings-back">‹ Settings</button>
+                <h3>Test Master</h3>
+              </div>
+              <div class="form">
+                <div class="muted">Individual test lower/upper/rate setup used for abnormal and amount auto-calc.</div>
+                <div class="actions">
+                  <button class="primary" id="btn-open-test-master-window">Open Test Master Window</button>
+                  <span class="muted" id="tm-search-meta" style="align-self:center;"></span>
+                </div>
+                <div class="table-wrap">
+                  <table class="data-table" id="settings-test-master-table">
+                    <thead>
+                      <tr>
+                        <th>Test</th>
+                        <th>Lower</th>
+                        <th>Upper</th>
+                        <th>Rate</th>
+                        <th>Unit</th>
+                      </tr>
+                    </thead>
+                    <tbody></tbody>
+                  </table>
+                </div>
+                <div class="actions">
+                  <button class="ghost" id="btn-refresh-test-master">Refresh</button>
+                  <button class="primary" id="btn-save-test-master">Save Test Master</button>
+                  <button class="ghost" id="btn-run-setup-wizard">Run Setup Wizard</button>
+                </div>
+              </div>
+            </div>
+
+            <!-- 11. Test Manager -->
+            <div class="settings-group-page role-admin-only" id="settings-page-testmanager" style="display:none;">
+              <div class="settings-inner-header">
+                <button class="ghost small btn-settings-back">‹ Settings</button>
+                <h3>Test Manager</h3>
+              </div>
+              <div class="form">
+                <div class="muted">Create, inspect, and manage tests from DOCX templates with strict placeholder
+                  mapping.</div>
+
+                <label>Template Source</label>
+                <div class="path-row">
+                  <input id="ct-template-path" placeholder="C:\\...\\templates\\YourTest.docx" />
+                  <button class="ghost" id="btn-ct-browse">Browse</button>
+                </div>
+                <label>Colored Template Source (optional)</label>
+                <div class="path-row">
+                  <input id="ct-colored-template-path" placeholder="C:\\...\\coloured\\YourTest.docx" />
+                  <button class="ghost" id="btn-ct-browse-colored">Browse</button>
+                </div>
+                <div class="summary-grid">
+                  <div>
+                    <label>Template Mode</label>
+                    <select id="ct-template-mode">
+                      <option value="plain">Plain</option>
+                      <option value="colored">Colored</option>
+                      <option value="both">Both</option>
+                    </select>
+                  </div>
+                  <div>
+                    <label>Status</label>
+                    <select id="ct-status">
+                      <option value="draft">Draft</option>
+                      <option value="validated">Validated</option>
+                      <option value="published">Published</option>
+                    </select>
+                  </div>
+                </div>
+
+                <label>Main Test Name</label>
+                <input id="ct-main-name" placeholder="Creatinine" />
+                <label>Display Label</label>
+                <input id="ct-display-name" placeholder="Serum Creatinine" />
+                <div class="summary-grid">
+                  <div>
+                    <label>Category</label>
+                    <input id="ct-category" placeholder="Biochemistry" />
+                  </div>
+                  <div>
+                    <label>Sample Type</label>
+                    <input id="ct-sample-type" placeholder="Serum" />
+                  </div>
+                </div>
+                <label>Units</label>
+                <input id="ct-units" placeholder="mg/dL" />
+                <label>Search Aliases (comma or new-line separated)</label>
+                <textarea id="ct-aliases" rows="2" placeholder="Creatinine, Serum Creatinine, S. Creatinine"></textarea>
+
+                <div class="actions">
+                  <button class="ghost" id="btn-ct-scan">Scan Template</button>
+                  <button class="ghost" id="btn-ct-add-field">Add Field</button>
+                  <button class="primary" id="btn-ct-save">Save Custom Test</button>
+                  <button class="ghost" id="btn-ct-refresh">Refresh List</button>
+                </div>
+
+                <label>Tests Panel</label>
+                <div class="table-wrap">
+                  <table class="data-table" id="ct-tests-panel-table">
+                    <thead>
+                      <tr>
+                        <th>Main Name</th>
+                        <th>Display</th>
+                        <th>Category</th>
+                        <th>Sample</th>
+                        <th>Units</th>
+                        <th>Mode</th>
+                        <th>Fields</th>
+                        <th>Aliases</th>
+                        <th>Action</th>
+                      </tr>
+                    </thead>
+                    <tbody></tbody>
+                  </table>
+                </div>
+                <div class="muted" id="ct-tests-panel-details">Select "Use" to load full details into editor.</div>
+                <div class="muted" id="ct-status-text"></div>
+              </div>
+            </div>
+
+            <!-- 12. Update Manager -->
+            <div class="settings-group-page role-viewer-up" id="settings-page-updates" style="display:none;">
+              <div class="settings-inner-header">
+                <button class="ghost small btn-settings-back">‹ Settings</button>
+                <h3>Update Manager</h3>
+              </div>
+              <div class="form">
+                <div class="muted">Updates are checked automatically in the background. You only choose how downloads
+                  happen.</div>
+                <div style="display:none;">
+                  <label>Update Source</label>
+                  <select id="upd-source">
+                    <option value="manifest">Admin Manifest (Recommended)</option>
+                    <option value="github">GitHub Releases</option>
+                  </select>
+                  <label>Manifest URL</label>
+                  <input id="upd-manifest-url" placeholder="https://adminlabupl.onrender.com/api/update-manifest" />
+                </div>
+                <label>Download Mode</label>
+                <select id="upd-policy">
+                  <option value="auto">Auto Download</option>
+                  <option value="manual">Manual Download</option>
+                </select>
+                <label>Channel</label>
+                <input id="upd-channel" placeholder="stable" />
+                <div class="actions">
+                  <button class="ghost" id="btn-upd-save-settings">Save Update Settings</button>
+                  <button class="ghost" id="btn-upd-check">Check Now</button>
+                  <button class="primary" id="btn-upd-download">Download Update</button>
+                  <button class="ghost" id="btn-upd-browser">Open Version Browser</button>
+                </div>
+                <div class="muted" id="upd-status">Waiting...</div>
+                <label>What Changed</label>
+                <div class="update-summary" id="upd-summary">No update selected.</div>
+                <div class="summary-grid">
+                  <div>
+                    <label>Browse Versions</label>
+                    <select id="upd-version-select"></select>
+                  </div>
+                  <div>
+                    <label>Release Details</label>
+                    <div class="muted" id="upd-version-title">Select a version to view details.</div>
+                  </div>
+                </div>
+                <div class="update-details" id="upd-version-details"></div>
+                <label>Version History</label>
+                <div class="table-wrap">
+                  <table class="data-table" id="upd-history-table">
+                    <thead>
+                      <tr>
+                        <th>Time</th>
+                        <th>Status</th>
+                        <th>Version</th>
+                        <th>Notes</th>
+                      </tr>
+                    </thead>
+                    <tbody></tbody>
+                  </table>
+                </div>
+              </div>
+            </div>
+
+          </div>
+        </div>
+      </section>
+    </main>
+  </div>
+  <div class="modal" id="status-modal" style="display:none;">
+    <div class="modal-card">
+      <div class="modal-title" id="status-modal-title">Print Status</div>
+      <div class="modal-body" id="status-text"></div>
+      <div class="modal-shortcuts" id="status-modal-shortcuts">
+        <div>Shortcuts</div>
+        <div>Ctrl+G Generate</div>
+        <div>Ctrl+P Print</div>
+        <div>Ctrl+U Upload to Drive</div>
+        <div>Ctrl+R Open Output Folder</div>
+        <div>F1 Help Center</div>
+      </div>
+      <div class="modal-actions">
+        <button class="primary" id="status-open">Open Report</button>
+        <button class="ghost" id="status-folder">Open Folder</button>
+        <button class="ghost" id="status-close">Close</button>
+      </div>
+    </div>
+  </div>
+  <div class="modal" id="test-master-modal" style="display:none;">
+    <div class="modal-card test-master-card">
+      <div class="modal-title">Test Master Manager</div>
+      <div class="muted">Select a test profile, set profile amount, and field-wise lower/upper limits.</div>
+      <label>Test Profile</label>
+      <select id="tm-profile-select"></select>
+      <label>Amount (Whole Profile)</label>
+      <input id="tm-profile-rate" type="number" step="0.01" placeholder="0.00" />
+      <div class="table-wrap">
+        <table class="data-table" id="tm-field-table">
+          <thead>
+            <tr>
+              <th>Field</th>
+              <th>Lower Limit</th>
+              <th>Upper Limit</th>
+            </tr>
+          </thead>
+          <tbody></tbody>
+        </table>
+      </div>
+      <div class="modal-actions">
+        <button class="primary" id="tm-save">Save</button>
+        <button class="ghost" id="tm-close">Close</button>
+      </div>
+      <div class="muted" id="tm-status"></div>
+    </div>
+  </div>
+  <div class="modal" id="pack-manager-modal" style="display:none;">
+    <div class="modal-card pack-manager-card">
+      <div class="modal-title">Test Pack Manager</div>
+      <div class="pack-manager-body">
+        <div class="pack-manager-list">
+          <div class="pack-manager-search">
+            <input id="pack-admin-search" placeholder="Search packs..." />
+            <button class="ghost" id="pack-admin-new">New Pack</button>
+          </div>
+          <div id="pack-admin-list"></div>
+        </div>
+        <div class="pack-manager-editor">
+          <label>Pack Name</label>
+          <input id="pack-name" placeholder="Pack Name" />
+          <label>Description</label>
+          <textarea id="pack-desc" rows="2" placeholder="Short description"></textarea>
+          <label class="toggle">
+            <input type="checkbox" id="pack-auto-price" checked />
+            <span>Auto Calculate Price</span>
+          </label>
+          <label>Pack Price</label>
+          <input id="pack-price" type="number" step="0.01" placeholder="0.00" />
+          <div class="pack-tests">
+            <div class="pack-tests-head">
+              <div class="section-title">Select Tests</div>
+              <input id="pack-test-search" placeholder="Search tests..." />
+            </div>
+            <div id="pack-test-list"></div>
+          </div>
+          <div class="modal-actions">
+            <button class="primary" id="pack-save">Save Pack</button>
+            <button class="ghost" id="pack-disable">Disable Pack</button>
+            <button class="ghost" id="pack-close">Close</button>
+          </div>
+          <div class="muted" id="pack-status"></div>
+        </div>
+      </div>
+    </div>
+  </div>
+  <div class="modal" id="welcome-modal" style="display:none;">
+    <div class="modal-card welcome-card">
+      <div class="modal-title" id="welcome-title">Welcome to Path Lab Pro!</div>
+      <div class="muted" id="welcome-subtitle">Here is what is new in this version.</div>
+      <div class="update-notes-container" id="welcome-notes"
+        style="margin:14px 0; max-height:220px; overflow-y:auto; padding:10px; background:var(--bg-soft); border-radius:12px; font-size:13px; border:1px solid var(--card-border);">
+      </div>
+      <div class="modal-actions">
+        <button class="primary" id="btn-welcome-close">Got it! 🚀</button>
+      </div>
+    </div>
+  </div>
+  <div class="modal" id="update-prompt-modal" style="display:none;">
+    <div class="modal-card update-prompt-card">
+      <div class="modal-title" id="upd-prompt-title">New Update Available!</div>
+      <div class="muted" id="upd-prompt-subtitle">A newer version is ready for download.</div>
+      <div class="update-notes-container" id="upd-prompt-notes"
+        style="margin:14px 0; max-height:220px; overflow-y:auto; padding:10px; background:var(--bg-soft); border-radius:12px; font-size:13px; border:1px solid var(--card-border);">
+      </div>
+      <div class="modal-actions">
+        <button class="primary" id="btn-upd-prompt-download">Download Now</button>
+        <button class="ghost" id="btn-upd-prompt-later">Download Later</button>
+      </div>
+    </div>
+  </div>
+  <div class="toast" id="toast" hidden></div>
+  <script src="vendor/chart.min.js" defer></script>
+  <script src="script.js"></script>
+</body>
+
+</html>

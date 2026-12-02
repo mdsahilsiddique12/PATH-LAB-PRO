@@ -1,0 +1,12 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1280" height="720" viewBox="0 0 1280 720">
+  <defs>
+    <linearGradient id="bg" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0%" stop-color="#d8ddf2" />
+      <stop offset="100%" stop-color="#c8cee9" />
+    </linearGradient>
+  </defs>
+  <rect width="1280" height="720" fill="url(#bg)" />
+  <rect x="60" y="70" width="1160" height="580" rx="24" fill="#eef1ff" stroke="#aeb8e6" stroke-width="3"/>
+  <text x="640" y="300" text-anchor="middle" font-size="48" fill="#4d5f9d" font-family="Segoe UI, Arial, sans-serif">Help Screenshot Placeholder</text>
+  <text x="640" y="360" text-anchor="middle" font-size="28" fill="#6d79a9" font-family="Segoe UI, Arial, sans-serif">Replace this image with final app capture</text>
+</svg>
